@@ -93,10 +93,12 @@ el.onchange = ev => { const c = ev.target.dataset.c; if (!c) return; e[c] = ev.t
 /* Instalar: tarjeta al entrar desde el navegador y botón en el encabezado. Android abre la instalación; si no se puede, muestra los pasos */
 const ua = navigator.userAgent, android = /Android/.test(ua), dentro = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
 const actos = document.querySelector('header .acts');
+const marca = v => { try { v === undefined ? 0 : v ? localStorage.setItem('ss-app', '1') : localStorage.removeItem('ss-app'); return localStorage.getItem('ss-app') === '1'; } catch (e) { return false; } };
+if (dentro) marca(1); // la app ya está instalada: el navegador del mismo celular no vuelve a ofrecerla
 if (actos && !dentro) {
   const otraApp = /; wv\)|FBAN|FBAV|Instagram|Discord/.test(ua);
   let oferta = null, lista = false;
-  const b = document.createElement('button'); b.className = 'btn'; b.type = 'button'; b.textContent = 'Instalar app'; b.hidden = !(ios || android); actos.append(b);
+  const b = document.createElement('button'); b.className = 'btn'; b.type = 'button'; b.textContent = 'Instalar app'; b.hidden = !(ios || android) || marca(); actos.append(b);
   const c = document.createElement('aside'); c.id = 'inst'; c.hidden = true; c.setAttribute('aria-label', 'Instalar la app');
   st.textContent += `
 #inst{position:fixed;z-index:8;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom,0px));max-width:460px;margin:0 auto;padding:16px;border-radius:20px;background:#1d162c;border:1px solid var(--moon);box-shadow:0 12px 40px #000a;animation:inst .35s ease-out}
@@ -118,13 +120,14 @@ if (actos && !dentro) {
     if (!oferta) return muestra(true);
     const o = oferta; oferta = null; c.hidden = true; o.prompt(); await o.userChoice.catch(() => {});
   };
-  addEventListener('beforeinstallprompt', ev => { ev.preventDefault(); oferta = ev; b.hidden = false; });
-  addEventListener('appinstalled', () => { lista = true; b.hidden = true; muestra(); });
+  addEventListener('beforeinstallprompt', ev => { ev.preventDefault(); oferta = ev; marca(0); b.hidden = false; }); // Chrome solo la ofrece si no está instalada
+  addEventListener('appinstalled', () => { lista = true; marca(1); b.hidden = true; muestra(); });
   b.onclick = instala;
   c.onclick = ev => { const x = ev.target.closest('[data-i]'); if (!x) return; if (x.dataset.i === 'si') return instala(); c.hidden = true; try { localStorage.setItem('ss-inst', Date.now()); } catch (e) {} };
   let antes = 0; try { antes = +localStorage.getItem('ss-inst') || 0; } catch (e) {}
-  // espera a que termine la entrada; si la cierran, no vuelve a salir en 3 días
-  if ((ios || android) && Date.now() - antes > 3 * 864e5) { const t = setInterval(() => { if (document.getElementById('intro')) return; clearInterval(t); setTimeout(() => { if (c.hidden && !lista) muestra(); }, 1200); }, 300); }
+  const instalada = async () => { if (oferta) return false; if (marca()) return true; try { if ((await navigator.getInstalledRelatedApps()).length) { marca(1); b.hidden = true; return true; } } catch (e) {} return false; };
+  // espera a que termine la entrada; si la cierran, no vuelve a salir en 7 días (30 en iPhone, donde no se puede saber si ya está instalada)
+  if ((ios || android) && Date.now() - antes > (ios ? 30 : 7) * 864e5) { const t = setInterval(() => { if (document.getElementById('intro')) return; clearInterval(t); setTimeout(async () => { if (c.hidden && !lista && !await instalada()) muestra(); }, 1200); }, 300); }
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { msg = ''; pinta(); } });
 })();

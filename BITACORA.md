@@ -11,6 +11,11 @@ Lo más nuevo va arriba. Cada entrada lleva fecha, quién (Cowork o Code), qué 
 
 ## Registro
 
+### 28 dic 2026, Cowork (revisión general)
+- La tarjeta de instalar ya no sale si la app está instalada en ese celular (Android). En iPhone no se puede saber desde Safari, así que se muestra una vez y vuelve a los 30 días.
+- La página había crecido y ya no se leía completa en una sola lectura, así que la tarea de los martes habría fallado. Se compactó de 99 a 91 mil caracteres, con el mismo diseño. La versión legible está en `fuente/pagina.html`.
+- Revisión completa: menú, casillas, resumen, armaduras, destinos, sin internet, anchos de 320 a 1280, y un martes simulado con `sincronizar.py`. Sin fallas.
+
 ### 28 dic 2026, Cowork (tarjeta para instalar)
 - Al entrar desde el navegador del celular sale una tarjeta para instalar la app. Si Chrome no ofrece la instalación, o en iPhone, muestra los pasos. Si la cierran, vuelve a salir a los 3 días (`avisos.js`).
 

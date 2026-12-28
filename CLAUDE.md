@@ -31,6 +31,8 @@ La página manda. Los datos de la semana se cambian primero ahí y luego se copi
 
 - No borres los comentarios `SEMANA`, `PROXIMAS` y `CAMBIOS` (`INICIO` y `FIN`), ni `#week-label`, `#upd` o la lista de Fuentes: `sincronizar.py` los necesita.
 - Los datos de la semana no se editan a mano en `index.html`.
+- La página original debe quedarse en menos de 95 mil caracteres. Si crece más, `read_artifact` la entrega en partes y la tarea de los martes no puede copiarla.
+- El código de `index.html` está compactado. Los cambios de diseño se hacen sobre `fuente/pagina.html` (sus datos de la semana no se actualizan) y luego se compactan.
 - `sincronizar.py` no copia diseño. Un cambio de diseño se hace en la página y en la app, y se anota en la bitácora.
 - Conserva en `index.html` lo que solo lleva la app: el enlace al manifiesto, los íconos, el registro de `sw.js` y la línea de `avisos.js`.
 - Todo en español de México, con palabras sencillas. Las horas siempre dicen "hora del centro de México", sin nombrar ciudades.

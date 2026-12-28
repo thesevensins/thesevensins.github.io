@@ -27,5 +27,11 @@
    "purpose": "maskable"
   }
  ],
- "id": "./"
+ "id": "./",
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://thesevensins.github.io/manifest.webmanifest"
+  }
+ ]
 }
