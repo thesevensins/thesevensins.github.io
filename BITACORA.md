@@ -11,6 +11,9 @@ Lo más nuevo va arriba. Cada entrada lleva fecha, quién (Cowork o Code), qué 
 
 ## Registro
 
+### 28 dic 2026, Cowork (tarjeta para instalar)
+- Al entrar desde el navegador del celular sale una tarjeta para instalar la app. Si Chrome no ofrece la instalación, o en iPhone, muestra los pasos. Si la cierran, vuelve a salir a los 3 días (`avisos.js`).
+
 ### 28 dic 2026, Cowork (fluidez en celulares)
 - La entrada ahora espera a que la página esté cargada y el fondo se mueva fluido (mínimo unos 3 segundos, máximo unos 7). Mientras, el fondo no se anima.
 - El fondo ya no se vuelve a dibujar completo en cada cuadro, y los personajes de las secciones que no se ven quedan en pausa.
