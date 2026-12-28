@@ -26,8 +26,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 #scene{position:fixed;inset:0;z-index:0;overflow:hidden;background:#0a0710;pointer-events:none}
 #scene>svg,#scene>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #scene>svg{overflow:hidden}
-#fig .breathe{animation:breathe 9s ease-in-out infinite}
-@keyframes breathe{50%{transform:translateY(-7px)}}
+#fig{animation:breathe 9s ease-in-out infinite;will-change:transform}
+@keyframes breathe{50%{transform:translateY(var(--res,-7px))}}
 #scene{--s1:#54214d;--s2:#c04a3e;--s3:#ffab5e;--s4:#ffe3a6;--cape:#6d2140}
 #scene stop{transition:stop-color 1.8s}.s1{stop-color:var(--s1)}.s2{stop-color:var(--s2)}.s3{stop-color:var(--s3)}.s4{stop-color:var(--s4)}.cape{stop-color:var(--cape)}
 .soul{fill:var(--s4)}
@@ -38,6 +38,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 #fig .open{opacity:0;transition:opacity .9s}
 #fig.awake .lid{opacity:0}#fig.awake .open{opacity:1}
 #fig .iris{transition:transform .6s ease-out}
+@media(max-width:899px){#fig .mane{animation:none}#fig .lid,#fig .open{transition-duration:.3s}}
+/* Lo que no está a la vista no se anima; durante la entrada el fondo espera quieto */
+.off *,.cargando #scene,.cargando #scene *,.cargando .wrap *{animation-play-state:paused!important}.cargando #scene *{transition:none!important}
 #veil{position:fixed;inset:0;z-index:1;background:#0a0710;opacity:0;pointer-events:none}
 
 /* Portada */
@@ -227,24 +230,25 @@ footer p{margin:0;max-width:62ch}
   thead{display:none}tr{display:grid;padding:18px 0;border-top:1px solid var(--line)}tbody tr:first-child{border:0}
   td{border:0;padding:6px 0}td:nth-child(2)::before{content:"Incursiones";display:block;color:var(--muted);font-size:14px}td:nth-child(3)::before{content:"Mazmorras";display:block;color:var(--muted);font-size:14px}
 }
-.quiet #parade svg,.quiet .mane,.quiet .breathe,.quiet .bob,.quiet .eyes,.quiet .sway{animation:none!important}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#parade,#say{transition:none}#parade svg,#fig .mane,.breathe,.bob,.eyes,.sway{animation:none!important}#fig *{transition:none!important}}
-/* Entrada: se encienden los siete emblemas, despierta Vharok y se abre la página. Un toque la salta. */
-#intro{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(circle at 50% 44%,#2a1a45,#0a0710 62%);cursor:pointer;animation:i-out .55s 2.75s ease-in forwards}
-#intro.bye{animation:i-out .25s ease-in forwards}
+.quiet #parade svg,.quiet .mane,.quiet #fig,.quiet .bob,.quiet .eyes,.quiet .sway{animation:none!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#parade,#say{transition:none}#parade svg,#fig,#fig .mane,.bob,.eyes,.sway{animation:none!important}#fig *{transition:none!important}}
+/* Entrada: se encienden siete llamas y despierta Vharok. Se queda hasta que la página está lista (ver "Entrada" en el código). */
+#intro{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(circle at 50% 44%,#2a1a45,#0a0710 62%);will-change:opacity;animation:i-out .5s 10s ease-in forwards}
+#intro.bye{pointer-events:none;animation:i-out .45s ease-in forwards}
 .i-s{position:relative;width:min(74vw,46vh,340px);aspect-ratio:320/310}.i-a{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.i-v{position:absolute;left:50%;bottom:0;width:56%;height:auto;margin-left:-28%;overflow:visible;opacity:.16;animation:i-wake .5s 1.3s cubic-bezier(.2,1.4,.4,1) forwards}
-.i-f{opacity:0;transform:scale(.2);animation:i-lit .38s calc(.2s + var(--n)*.14s) cubic-bezier(.2,1.6,.4,1) forwards}
-.i-r{opacity:0;transform-origin:160px 196px;animation:i-ring .8s 1.35s ease-out}
-#intro p{margin:0;padding:0 16px;font:700 clamp(28px,8vw,44px)/1.1 var(--head);color:var(--moon);text-align:center;opacity:0;animation:i-title .6s 1.55s ease-out forwards}
-@keyframes i-lit{to{opacity:1;transform:none}}
+.i-v{position:absolute;left:50%;bottom:0;width:56%;height:auto;margin-left:-28%;overflow:visible;opacity:.16;will-change:transform,opacity;animation:i-wake .5s 1.3s cubic-bezier(.2,1.4,.4,1) forwards}#intro .i-v *{animation:none!important}
+.i-f{position:absolute;width:15%;aspect-ratio:1;margin:-7.5% 0 0 -7.5%;opacity:0;will-change:transform,opacity;animation:i-lit .38s calc(.2s + var(--n)*.14s) cubic-bezier(.2,1.6,.4,1) forwards,i-puls 1.5s calc(2.4s + var(--n)*.12s) ease-in-out infinite}
+.i-r{position:absolute;left:28%;top:41%;width:44%;aspect-ratio:1;border:3px solid #d9c4ff;border-radius:50%;opacity:0;will-change:transform,opacity;animation:i-ring .8s 1.35s ease-out}
+#intro p{margin:0;padding:0 16px;font:700 clamp(28px,8vw,44px)/1.1 var(--head);color:var(--moon);text-align:center;opacity:0;will-change:transform,opacity;animation:i-title .6s 1.55s ease-out forwards}
+@keyframes i-lit{0%{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}
+@keyframes i-puls{0%,100%{opacity:1;transform:none}50%{opacity:.55;transform:scale(.86)}}
 @keyframes i-wake{0%{opacity:.16;transform:translateY(5%)}to{opacity:1;transform:none}}
 @keyframes i-ring{0%{opacity:.9;transform:scale(.5)}to{opacity:0;transform:scale(2.6)}}
 @keyframes i-title{0%{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes i-out{to{opacity:0;transform:scale(1.12);visibility:hidden}}
+@keyframes i-out{to{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){#intro{display:none}}
 </style></head><body>
-<div id="intro" aria-hidden="true"><div class="i-s"><svg class="i-a" viewBox="0 0 320 310"><g fill="none" stroke-linecap="round"><path d="M32 300V176a128 128 0 0 1 256 0V300" stroke="#1a1426" stroke-width="34"/><path d="M15 300V176a145 145 0 0 1 290 0V300M49 300V176a111 111 0 0 1 222 0V300" stroke="#352a48" stroke-width="2"/></g><circle class="i-r" cx="160" cy="196" r="70" fill="none" stroke="#d9c4ff" stroke-width="3"/><g transform="translate(36.4 142.9)"><circle r="13" fill="#17111f" stroke="#4a3d5f" stroke-width="2"/><g class="i-f" style="--n:0;color:var(--soberbia)"><circle r="24" fill="currentColor" opacity=".16"/><path d="M0-17C3-9 10-5 10 3A10 10 0 0 1-10 3C-10-2-6-4-5-8-2-6 0-11 0-17Z" fill="currentColor"/><path d="M0-3C2 1 5 2 5 6A5 5 0 0 1-5 6C-5 2-1 1 0-3Z" fill="#fff" opacity=".85"/></g></g><g transform="translate(61.9 93.7)"><circle r="13" fill="#17111f" stroke="#4a3d5f" stroke-width="2"/><g class="i-f" style="--n:1;color:var(--ira)"><circle r="24" fill="currentColor" opacity=".16"/><path d="M0-17C3-9 10-5 10 3A10 10 0 0 1-10 3C-10-2-6-4-5-8-2-6 0-11 0-17Z" fill="currentColor"/><path d="M0-3C2 1 5 2 5 6A5 5 0 0 1-5 6C-5 2-1 1 0-3Z" fill="#fff" opacity=".85"/></g></g><g transform="translate(105.9 60.0)"><circle r="13" fill="#17111f" stroke="#4a3d5f" stroke-width="2"/><g class="i-f" style="--n:2;color:var(--lujuria)"><circle r="24" fill="currentColor" opacity=".16"/><path d="M0-17C3-9 10-5 10 3A10 10 0 0 1-10 3C-10-2-6-4-5-8-2-6 0-11 0-17Z" fill="currentColor"/><path d="M0-3C2 1 5 2 5 6A5 5 0 0 1-5 6C-5 2-1 1 0-3Z" fill="#fff" opacity=".85"/></g></g><g transform="translate(160.0 48.0)"><circle r="13" fill="#17111f" stroke="#4a3d5f" stroke-width="2"/><g class="i-f" style="--n:3;color:var(--envidia)"><circle r="24" fill="currentColor" opacity=".16"/><path d="M0-17C3-9 10-5 10 3A10 10 0 0 1-10 3C-10-2-6-4-5-8-2-6 0-11 0-17Z" fill="currentColor"/><path d="M0-3C2 1 5 2 5 6A5 5 0 0 1-5 6C-5 2-1 1 0-3Z" fill="#fff" opacity=".85"/></g></g><g transform="translate(214.1 60.0)"><circle r="13" fill="#17111f" stroke="#4a3d5f" stroke-width="2"/><g class="i-f" style="--n:4;color:var(--avaricia)"><circle r="24" fill="currentColor" opacity=".16"/><path d="M0-17C3-9 10-5 10 3A10 10 0 0 1-10 3C-10-2-6-4-5-8-2-6 0-11 0-17Z" fill="currentColor"/><path d="M0-3C2 1 5 2 5 6A5 5 0 0 1-5 6C-5 2-1 1 0-3Z" fill="#fff" opacity=".85"/></g></g><g transform="translate(258.1 93.7)"><circle r="13" fill="#17111f" stroke="#4a3d5f" stroke-width="2"/><g class="i-f" style="--n:5;color:var(--gula)"><circle r="24" fill="currentColor" opacity=".16"/><path d="M0-17C3-9 10-5 10 3A10 10 0 0 1-10 3C-10-2-6-4-5-8-2-6 0-11 0-17Z" fill="currentColor"/><path d="M0-3C2 1 5 2 5 6A5 5 0 0 1-5 6C-5 2-1 1 0-3Z" fill="#fff" opacity=".85"/></g></g><g transform="translate(283.6 142.9)"><circle r="13" fill="#17111f" stroke="#4a3d5f" stroke-width="2"/><g class="i-f" style="--n:6;color:var(--pereza)"><circle r="24" fill="currentColor" opacity=".16"/><path d="M0-17C3-9 10-5 10 3A10 10 0 0 1-10 3C-10-2-6-4-5-8-2-6 0-11 0-17Z" fill="currentColor"/><path d="M0-3C2 1 5 2 5 6A5 5 0 0 1-5 6C-5 2-1 1 0-3Z" fill="#fff" opacity=".85"/></g></g></svg><svg class="i-v" viewBox="0 -14 100 134" aria-hidden="true"><ellipse cx="50" cy="115" rx="30" ry="5" fill="#000" opacity=".45"></ellipse>
+<div id="intro" aria-hidden="true"><div class="i-s"><svg class="i-a" viewBox="0 0 320 310"><g fill="none" stroke-linecap="round"><path d="M32 300V176a128 128 0 0 1 256 0V300" stroke="#1a1426" stroke-width="34"/><path d="M15 300V176a145 145 0 0 1 290 0V300M49 300V176a111 111 0 0 1 222 0V300" stroke="#352a48" stroke-width="2"/></g><circle cx="36.4" cy="142.9" r="13" fill="#17111f" stroke="#4a3d5f" stroke-width="2"/><circle cx="61.9" cy="93.7" r="13" fill="#17111f" stroke="#4a3d5f" stroke-width="2"/><circle cx="105.9" cy="60.0" r="13" fill="#17111f" stroke="#4a3d5f" stroke-width="2"/><circle cx="160.0" cy="48.0" r="13" fill="#17111f" stroke="#4a3d5f" stroke-width="2"/><circle cx="214.1" cy="60.0" r="13" fill="#17111f" stroke="#4a3d5f" stroke-width="2"/><circle cx="258.1" cy="93.7" r="13" fill="#17111f" stroke="#4a3d5f" stroke-width="2"/><circle cx="283.6" cy="142.9" r="13" fill="#17111f" stroke="#4a3d5f" stroke-width="2"/></svg><svg class="i-f" viewBox="-24 -24 48 48" style="--n:0;left:11.36%;top:46.09%;color:var(--soberbia)"><circle r="24" fill="currentColor" opacity=".16"/><path d="M0-17C3-9 10-5 10 3A10 10 0 0 1-10 3C-10-2-6-4-5-8-2-6 0-11 0-17Z" fill="currentColor"/><path d="M0-3C2 1 5 2 5 6A5 5 0 0 1-5 6C-5 2-1 1 0-3Z" fill="#fff" opacity=".85"/></svg><svg class="i-f" viewBox="-24 -24 48 48" style="--n:1;left:19.36%;top:30.23%;color:var(--ira)"><circle r="24" fill="currentColor" opacity=".16"/><path d="M0-17C3-9 10-5 10 3A10 10 0 0 1-10 3C-10-2-6-4-5-8-2-6 0-11 0-17Z" fill="currentColor"/><path d="M0-3C2 1 5 2 5 6A5 5 0 0 1-5 6C-5 2-1 1 0-3Z" fill="#fff" opacity=".85"/></svg><svg class="i-f" viewBox="-24 -24 48 48" style="--n:2;left:33.10%;top:19.35%;color:var(--lujuria)"><circle r="24" fill="currentColor" opacity=".16"/><path d="M0-17C3-9 10-5 10 3A10 10 0 0 1-10 3C-10-2-6-4-5-8-2-6 0-11 0-17Z" fill="currentColor"/><path d="M0-3C2 1 5 2 5 6A5 5 0 0 1-5 6C-5 2-1 1 0-3Z" fill="#fff" opacity=".85"/></svg><svg class="i-f" viewBox="-24 -24 48 48" style="--n:3;left:50.00%;top:15.48%;color:var(--envidia)"><circle r="24" fill="currentColor" opacity=".16"/><path d="M0-17C3-9 10-5 10 3A10 10 0 0 1-10 3C-10-2-6-4-5-8-2-6 0-11 0-17Z" fill="currentColor"/><path d="M0-3C2 1 5 2 5 6A5 5 0 0 1-5 6C-5 2-1 1 0-3Z" fill="#fff" opacity=".85"/></svg><svg class="i-f" viewBox="-24 -24 48 48" style="--n:4;left:66.90%;top:19.35%;color:var(--avaricia)"><circle r="24" fill="currentColor" opacity=".16"/><path d="M0-17C3-9 10-5 10 3A10 10 0 0 1-10 3C-10-2-6-4-5-8-2-6 0-11 0-17Z" fill="currentColor"/><path d="M0-3C2 1 5 2 5 6A5 5 0 0 1-5 6C-5 2-1 1 0-3Z" fill="#fff" opacity=".85"/></svg><svg class="i-f" viewBox="-24 -24 48 48" style="--n:5;left:80.64%;top:30.23%;color:var(--gula)"><circle r="24" fill="currentColor" opacity=".16"/><path d="M0-17C3-9 10-5 10 3A10 10 0 0 1-10 3C-10-2-6-4-5-8-2-6 0-11 0-17Z" fill="currentColor"/><path d="M0-3C2 1 5 2 5 6A5 5 0 0 1-5 6C-5 2-1 1 0-3Z" fill="#fff" opacity=".85"/></svg><svg class="i-f" viewBox="-24 -24 48 48" style="--n:6;left:88.64%;top:46.09%;color:var(--pereza)"><circle r="24" fill="currentColor" opacity=".16"/><path d="M0-17C3-9 10-5 10 3A10 10 0 0 1-10 3C-10-2-6-4-5-8-2-6 0-11 0-17Z" fill="currentColor"/><path d="M0-3C2 1 5 2 5 6A5 5 0 0 1-5 6C-5 2-1 1 0-3Z" fill="#fff" opacity=".85"/></svg><i class="i-r"></i><svg class="i-v" viewBox="0 -14 100 134" aria-hidden="true"><ellipse cx="50" cy="115" rx="30" ry="5" fill="#000" opacity=".45"></ellipse>
  <g class="bob"><path d="M38 108v6M62 108v6" stroke="#14152b" stroke-width="14" stroke-linecap="round"></path><path d="M32 70h36c12 12 18 28 19 40-12 6-62 6-74 0 1-12 7-28 19-40z" fill="#3a3160"></path><path d="M58 70h10c12 12 18 28 19 40-6 3-16 5-26 5 5-14 4-31-3-45z" fill="#211b3c"></path>
  <g fill="#66709a" stroke="#14152b" stroke-width="2"><path transform="translate(24 78) rotate(20)" d="M-7-4c0 10 3 16 7 21 4-5 7-11 7-21z"></path><path transform="translate(34 82) rotate(8)" d="M-7-4c0 10 3 16 7 21 4-5 7-11 7-21z"></path><path transform="translate(66 82) rotate(-8)" d="M-7-4c0 10 3 16 7 21 4-5 7-11 7-21z"></path><path transform="translate(76 78) rotate(-20)" d="M-7-4c0 10 3 16 7 21 4-5 7-11 7-21z"></path></g>
  <path d="M46-5C78-8 92 22 92 48c0 18-14 34-42 38C22 82 8 66 8 48 8 20 22-3 46-5z" fill="#4a4078"></path><path d="M58-3C82 4 92 28 92 48c0 18-14 34-42 38 26-18 32-56 8-89z" fill="#2a2348"></path>
@@ -254,7 +258,7 @@ footer p{margin:0;max-width:62ch}
  <rect x="30.7" y="61.2" width="3.300" height="5" rx="1.600" fill="#e3d3ab"></rect><rect x="36.5" y="61.8" width="3.300" height="7" rx="1.600" fill="#ff6470"></rect><rect x="42.3" y="62.4" width="3.300" height="9" rx="1.600" fill="#b996ff"></rect><rect x="48.099999999999994" y="63" width="3.300" height="11" rx="1.600" fill="#5fd8e2"></rect><rect x="53.9" y="62.4" width="3.300" height="9" rx="1.600" fill="#7db1ff"></rect><rect x="59.7" y="61.8" width="3.300" height="7" rx="1.600" fill="#7ed291"></rect><rect x="65.5" y="61.2" width="3.300" height="5" rx="1.600" fill="#ff9a56"></rect>
  <path d="M90 34V114" stroke="#6b5fa0" stroke-width="4.500" stroke-linecap="round"></path><path d="M90 4C74 8 72 28 81 36h18C108 28 106 8 90 4c9 9 9 20 4 25h-8C81 24 81 13 90 4z" fill="#dfe5f5"></path><path class="sway" d="M90 10c5 7 6 12 3 16h-6c-3-4-2-9 3-16z" fill="#d9a8ff"></path><circle cx="87" cy="88" r="6.500" fill="#66709a"></circle>
  <g class="sway"><path d="M12 62c6 8 7 14 3 19H8c-4-5-2-11 4-19z" fill="#d9a8ff"></path><circle cx="12" cy="75" r="3" fill="#fff"></circle></g><circle cx="14" cy="92" r="6.500" fill="#66709a"></circle></g></svg></div><p>The Seven Sins</p></div>
-<script>(function(){var i=document.getElementById('intro'),s=0;try{s=sessionStorage.getItem('ss-intro')||localStorage.getItem('ss-calma')==='1';sessionStorage.setItem('ss-intro','1')}catch(e){}if(s||location.hash){i.remove();return}i.onclick=function(){i.className='bye'};i.onanimationend=function(e){if(e.target===i)i.remove()}})()</script>
+<script>(function(){var i=document.getElementById('intro'),s=0;try{s=sessionStorage.getItem('ss-intro')||localStorage.getItem('ss-calma')==='1';sessionStorage.setItem('ss-intro','1')}catch(e){}if(s||location.hash||matchMedia('(prefers-reduced-motion:reduce)').matches){i.remove();return}document.body.classList.add('cargando');i.onanimationend=function(e){if(e.target===i){document.body.classList.remove('cargando');i.remove()}}})()</script>
 
 
 <div id="scene" aria-hidden="true">
@@ -644,7 +648,7 @@ function frame(){
   if(W<900){const w=Math.min(2200,Math.max(790,914*W/(.56*H)));V={x:CX-w/2,y:-30,w,h:w/ar};document.body.style.setProperty('--hz',Math.round(905*W/w)+'px')}
   else{const h=1010,w=h*ar;V={x:CX-w*.7,y:-6,w,h}}
   layers.forEach(s=>{s.setAttribute('viewBox',`${V.x} ${V.y} ${V.w} ${V.h}`);s.setAttribute('preserveAspectRatio','none')});
-  fx.width=W*D;fx.height=H*D;K=W/V.w;draw(0,true)}
+  document.body.style.setProperty('--res',(-7*H/V.h).toFixed(1)+'px');fx.width=W*D;fx.height=H*D;K=W/V.w;draw(0,true)}
 
 /* Luces y brasas en canvas: sprites ya pintados, sin filtros */
 const glow={};for(const k of [...SINS,'moon']){const c=document.createElement('canvas');c.width=c.height=128;const q=c.getContext('2d'),r=q.createRadialGradient(64,64,0,64,64,64),h=HEX[k]||'#efe3cb';r.addColorStop(0,h);r.addColorStop(.25,h+'99');r.addColorStop(1,h+'00');q.fillStyle=r;q.fillRect(0,0,128,128);glow[k]=c}
@@ -684,8 +688,8 @@ function bolt(dt){
   g.lineJoin='round';for(const [w,c,a] of [[12,HEX.lujuria,.16],[3,'#f3e8ff',.75]]){g.globalAlpha=a*B.l;g.strokeStyle=c;g.lineWidth=w;g.beginPath();B.pts.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke()}
   g.globalAlpha=1}
 const calmNow=()=>still||paused;
-let lt=0,slow=0;
-function loop(t){if(lt&&!lite&&!document.hidden&&t>3000){slow=slow*.95+(t-lt>45?.05:0);if(slow>.5)lite=true}lt=t;if(!calmNow()&&!document.hidden)draw(t);requestAnimationFrame(loop)}
+let lt=0,slow=0,cargando=!!document.getElementById('intro');
+function loop(t){if(lt&&!lite&&!document.hidden&&t>3000){slow=slow*.95+(t-lt>45?.05:0);if(slow>.5)lite=true}lt=t;if(!cargando&&!calmNow()&&!document.hidden)draw(t);requestAnimationFrame(loop)}
 function setCalm(){document.body.classList.toggle('quiet',paused);const b=$('calm');b.textContent=paused?'Activar animación':'Pausar animación';b.setAttribute('aria-pressed',paused);if(paused)$('fig').classList.add('awake')}
 $('calm').onclick=()=>{paused=!paused;store.set('ss-calma',paused?'1':'0');setCalm()};
 setCalm();if(still){$('calm').hidden=true;$('fig').classList.add('awake')}
@@ -819,6 +823,15 @@ $('copy').onclick=async()=>{const b=$('copy'),t=summary();let ok=false;
   b.textContent=ok?'Copiado, ya puedes pegarlo':'No se pudo copiar';setTimeout(()=>b.textContent='Copiar resumen para el clan',2600)};
 
 tickReset();tickDist();frame();veil();setInterval(tickReset,1000);setInterval(tickDist,1000);requestAnimationFrame(loop);
+/* Entrada: se quita cuando cargaron la página y las letras, y el fondo ya se mueve fluido debajo. Mínimo 2.5 s para ver la animación, máximo 7 s. */
+{const i=$('intro'),espera=ms=>new Promise(r=>setTimeout(r,ms)),cargado=new Promise(r=>document.readyState==='complete'?r():addEventListener('load',r,{once:true}));
+ const fluido=()=>new Promise(r=>{let a=performance.now(),n=0;const f=t=>{n=t-a<30?n+1:0;a=t;n>=15?r():requestAnimationFrame(f)};requestAnimationFrame(f)});
+ const abre=()=>{cargando=false;document.body.classList.remove('cargando')};
+ if(i)(async()=>{await Promise.race([Promise.all([cargado,document.fonts?document.fonts.ready:0]),espera(5000)]);
+   const falta=2200-performance.now();if(falta>0)await espera(falta);
+   abre();await Promise.race([Promise.all([fluido(),espera(600)]),espera(2000)]);if(i.isConnected)i.className='bye'})().catch(()=>{abre();i.remove()})}
+/* Pausa los personajes de las secciones que no se ven */
+if('IntersectionObserver'in window){const o=new IntersectionObserver(l=>l.forEach(e=>e.target.classList.toggle('off',!e.isIntersecting)),{rootMargin:'120px'});document.querySelectorAll('header.top,.band,footer').forEach(e=>o.observe(e))}
 }
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script>

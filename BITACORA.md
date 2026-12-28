@@ -6,10 +6,16 @@ Lo más nuevo va arriba. Cada entrada lleva fecha, quién (Cowork o Code), qué 
 
 - [x] Tarea de los martes a la 1:47 pm creada, conectada a este repositorio y probada (Code).
 - [ ] Revisar la primera actualización automática, el 29 de diciembre de 2026 (Cowork).
-- [ ] Probar los avisos en un celular real: prueba, Distorsión y reinicio (Cowork). Sustituye al botón "Recordarme".
+- [ ] Ver que llegue el aviso del reinicio, el 29 de diciembre (Cowork). Los de Distorsión ya se probaron. Sustituye al botón "Recordarme".
 - [ ] Resumen automático en Discord cada martes (Cowork).
 
 ## Registro
+
+### 28 dic 2026, Cowork (fluidez en celulares)
+- La entrada ahora espera a que la página esté cargada y el fondo se mueva fluido (mínimo unos 3 segundos, máximo unos 7). Mientras, el fondo no se anima.
+- El fondo ya no se vuelve a dibujar completo en cada cuadro, y los personajes de las secciones que no se ven quedan en pausa.
+- Avisos: se quitó el botón de prueba. Al activarlos llega solo un aviso de bienvenida. Probado en un celular Android real: llegaron la bienvenida y el aviso de Distorsión de las 2:00 pm, diez minutos antes.
+- Botón "Instalar app" en el encabezado, solo si no está instalada (`avisos.js`).
 
 ### 28 dic 2026, Cowork (avisos en el celular)
 - La app ya tiene el panel "Avisos en tu celular", debajo de Distorsiones (`avisos.js`). Avisa unos 10 minutos antes de los destinos elegidos y cuando la app ya muestra la semana nueva.

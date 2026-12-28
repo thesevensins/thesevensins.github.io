@@ -10,7 +10,7 @@ const HR=36e5,ANCLA=Date.UTC(2026,10,5,5),D=[['europa','Europa'],['nessus','Ness
 const destino=t=>D[(((4+Math.floor((t-ANCLA)/HR))%7)+7)%7];
 async function texto(){let e={};const c=await caches.open('ss-avisos');try{const r=await c.match('./_avisos');if(r)e=await r.json()}catch(x){}
   const now=Date.now(),min=new Date(now).getUTCMinutes();
-  if(e.prueba>now-15e4){delete e.prueba;await c.put('./_avisos',new Response(JSON.stringify(e)));return{t:'Los avisos funcionan',b:'Vharok ya sabe dónde encontrarte.',g:'prueba',u:'./#distorsiones'}}
+  if(e.prueba>now-15e4){delete e.prueba;await c.put('./_avisos',new Response(JSON.stringify(e)));return{t:'Avisos activados',b:'Vharok te avisará cuando toque tu destino.',g:'prueba',u:'./#distorsiones'}}
   const t=Math.floor(now/HR)*HR+(min>=45?HR:0),d=destino(t);
   if((min>=45||min<10)&&e.d&&d[0]in e.d){const f=Math.max(1,Math.round((t-now)/6e4));
     return{t:`Distorsión en ${d[1]}`,b:t>now?`Empieza en ${f===1?'1 minuto':f+' minutos'} y dura una hora. Reúne a tu escuadra.`:'Ya empezó. Termina al cambiar la hora.',g:'distorsion',u:'./#distorsiones'}}

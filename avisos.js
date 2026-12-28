@@ -47,7 +47,7 @@ function pinta() {
   <div style="margin-top:14px"><label><input type="checkbox" data-c="n" ${e.n ? 'checked' : ''}>No avisar Distorsiones de 11 pm a 8 am (hora del centro de México)</label>
   <label><input type="checkbox" data-c="r" ${e.r ? 'checked' : ''}>Avisarme cuando esté listo el reinicio semanal</label></div>
   <p class="es2" role="status">${msg || (hay ? `Próximo destino: ${hay[0]}, empieza a las ${hora(hay[1])}.` : e.r ? 'Por ahora solo te avisará del reinicio semanal.' : 'No elegiste ningún aviso.')}</p>
-  <div class="fin"><button class="btn" type="button" data-a="test">Mandar uno de prueba</button><button class="btn" type="button" data-a="off">Quitar avisos</button></div>`;
+  <div class="fin"><button class="btn" type="button" data-a="off">Quitar avisos</button></div>`;
 }
 async function guarda() {
   limpia(); await graba(e);
@@ -70,10 +70,9 @@ el.onclick = async ev => {
       const { clave } = await pide('/clave'), reg = await navigator.serviceWorker.ready;
       sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bin(clave) });
       await guarda(); msg = 'Listo, avisos activados. Ahora elige tus destinos.';
+      // aviso de bienvenida: confirma que sí llegan
+      e.prueba = Date.now(); await graba(e); pide('/probar', { u: sub.endpoint }).catch(() => {});
     } catch (x) { if (sub) { await sub.unsubscribe().catch(() => {}); sub = null; } msg = 'No se pudieron activar. Revisa tu conexión e inténtalo otra vez.'; }
-  } else if (a === 'test') {
-    e.prueba = Date.now(); await graba(e);
-    try { const r = await pide('/probar', { u: sub.endpoint }); msg = r.ok ? 'Enviado. Debe llegar en unos segundos.' : 'No se pudo enviar. Quita los avisos y actívalos de nuevo.'; } catch (x) { msg = 'No se pudo enviar. Revisa tu conexión.'; }
   } else if (a === 'off') {
     try { await pide('/borrar', { u: sub.endpoint }); } catch (x) {}
     await sub.unsubscribe().catch(() => {}); sub = null; e = { d: {}, r: 1, n: 1, siempre: 0 }; await graba(null); msg = 'Avisos quitados.';
@@ -91,5 +90,18 @@ el.onchange = ev => { const c = ev.target.dataset.c; if (!c) return; e[c] = ev.t
   }
   pinta();
 })();
+/* Botón para instalar: en Android abre la instalación; si no se puede, explica los pasos */
+const actos = document.querySelector('header .acts'), dentro = matchMedia('(display-mode: standalone)').matches || navigator.standalone, android = /Android/.test(navigator.userAgent);
+let oferta = null;
+if (actos && !dentro) {
+  const b = document.createElement('button'), t = document.createElement('p'); b.className = 'btn'; b.type = 'button'; b.textContent = 'Instalar app'; b.hidden = !(ios || android);
+  t.className = 'small'; t.hidden = true; t.setAttribute('role', 'status'); actos.append(b); actos.after(t);
+  addEventListener('beforeinstallprompt', ev => { ev.preventDefault(); oferta = ev; b.hidden = false; });
+  addEventListener('appinstalled', () => { b.hidden = true; t.hidden = false; t.textContent = 'Lista. Ábrela desde el ícono de Vharok en tu pantalla de inicio.'; });
+  b.onclick = async () => {
+    if (oferta) { const o = oferta; oferta = null; o.prompt(); await o.userChoice.catch(() => {}); return; }
+    t.hidden = false; t.textContent = ios ? 'En iPhone: abre esta página en Safari, toca Compartir y luego "Agregar a inicio".' : 'Abre esta página en Chrome, toca el menú de tres puntos y elige "Instalar app" o "Agregar a pantalla principal".';
+  };
+}
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { msg = ''; pinta(); } });
 })();
