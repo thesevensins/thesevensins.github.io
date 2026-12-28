@@ -6,10 +6,16 @@ Lo más nuevo va arriba. Cada entrada lleva fecha, quién (Cowork o Code), qué 
 
 - [x] Tarea de los martes a la 1:47 pm creada, conectada a este repositorio y probada (Code).
 - [ ] Revisar la primera actualización automática, el 29 de diciembre de 2026 (Cowork).
-- [ ] Botón "Recordarme" para agregar al calendario el reinicio o la hora de un destino (Cowork).
+- [ ] Probar los avisos en un celular real: prueba, Distorsión y reinicio (Cowork). Sustituye al botón "Recordarme".
 - [ ] Resumen automático en Discord cada martes (Cowork).
 
 ## Registro
+
+### 28 dic 2026, Cowork (avisos en el celular)
+- La app ya tiene el panel "Avisos en tu celular", debajo de Distorsiones (`avisos.js`). Avisa unos 10 minutos antes de los destinos elegidos y cuando la app ya muestra la semana nueva.
+- Los manda un programa gratuito en Cloudflare llamado `avisos` (copia del código en `servicio/avisos-worker.js`), con un reloj de cada minuto. Guarda la dirección anónima de envío del celular y sus preferencias, sin nombres ni correos.
+- El artefacto no lleva avisos, porque ahí no se pueden mandar notificaciones.
+- Falta: prueba real en el celular del dueño y ver el aviso del reinicio del 29 de diciembre.
 
 ### 28 dic 2026, Cowork (entrada animada e ícono)
 - Entrada animada en la página y en la app: se encienden siete llamas y despierta Vharok. Dura unos 3 segundos, sale una vez por sesión y se salta con un toque. No aparece con "Pausar animación" ni con movimiento reducido.

@@ -23,6 +23,8 @@ La página manda. Los datos de la semana se cambian primero ahí y luego se copi
 
 - `index.html`: toda la app (diseño, código y datos).
 - `sincronizar.py`: copia solo los datos de la semana. Se detiene si algo no cuadra.
+- `avisos.js`: panel de avisos, solo existe en la app. `sw.js` decide el texto de cada aviso.
+- `servicio/avisos-worker.js`: copia del programa `avisos` de Cloudflare que los envía. Cambiar este archivo no cambia el programa: hay que publicarlo también en Cloudflare. Lee `#week-label` para saber cuándo avisar del reinicio.
 - `manifest.webmanifest`, `sw.js`, `icono-*.png`: hacen que se instale y abra sin internet.
 
 ## Reglas
@@ -30,7 +32,7 @@ La página manda. Los datos de la semana se cambian primero ahí y luego se copi
 - No borres los comentarios `SEMANA`, `PROXIMAS` y `CAMBIOS` (`INICIO` y `FIN`), ni `#week-label`, `#upd` o la lista de Fuentes: `sincronizar.py` los necesita.
 - Los datos de la semana no se editan a mano en `index.html`.
 - `sincronizar.py` no copia diseño. Un cambio de diseño se hace en la página y en la app, y se anota en la bitácora.
-- Conserva en `index.html` lo que solo lleva la app: el enlace al manifiesto, los íconos y el registro de `sw.js`.
+- Conserva en `index.html` lo que solo lleva la app: el enlace al manifiesto, los íconos, el registro de `sw.js` y la línea de `avisos.js`.
 - Todo en español de México, con palabras sencillas. Las horas siempre dicen "hora del centro de México", sin nombrar ciudades.
 - Ningún dato sin fuente. Lo que no se pueda confirmar se marca como "no confirmado".
 - Vharok y las siete mascotas son diseños propios del clan. No se agregan personajes, logos ni arte de Bungie ni de otras marcas.
