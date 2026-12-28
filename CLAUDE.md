@@ -1,0 +1,42 @@
+# App The Seven Sins: guía para Claude
+
+App instalable del clan The Seven Sins con el reinicio semanal de Destiny 2. Página de fans, sin relación con Bungie.
+
+**Antes de trabajar, lee `BITACORA.md`. Al terminar, agrega ahí lo que hiciste.** La usan dos espacios que no ven la conversación del otro: Cowork (diseño, contenido y Discord) y Code (este repositorio y su automatización).
+
+## Dónde vive cada cosa
+
+| Qué | Dónde |
+|---|---|
+| Página original | https://claude.ai/artifact/RoCVXjWs2WChharXCwUKwH |
+| App publicada | https://thesevensins.github.io (GitHub Pages, rama `main`) |
+
+La página manda. Los datos de la semana se cambian primero ahí y luego se copian a la app.
+
+## Cada martes (hora del centro de México)
+
+1. 11:00 am: reinicio del juego.
+2. 1:17 pm: una tarea de Claude actualiza la página.
+3. 1:47 pm: otra tarea copia los datos a la app con `python3 -I sincronizar.py /tmp/pagina.html`.
+
+## Archivos
+
+- `index.html`: toda la app (diseño, código y datos).
+- `sincronizar.py`: copia solo los datos de la semana. Se detiene si algo no cuadra.
+- `manifest.webmanifest`, `sw.js`, `icono-*.png`: hacen que se instale y abra sin internet.
+
+## Reglas
+
+- No borres los comentarios `SEMANA`, `PROXIMAS` y `CAMBIOS` (`INICIO` y `FIN`), ni `#week-label`, `#upd` o la lista de Fuentes: `sincronizar.py` los necesita.
+- Los datos de la semana no se editan a mano en `index.html`.
+- `sincronizar.py` no copia diseño. Un cambio de diseño se hace en la página y en la app, y se anota en la bitácora.
+- Conserva en `index.html` lo que solo lleva la app: el enlace al manifiesto, los íconos y el registro de `sw.js`.
+- Todo en español de México, con palabras sencillas. Las horas siempre dicen "hora del centro de México", sin nombrar ciudades.
+- Ningún dato sin fuente. Lo que no se pueda confirmar se marca como "no confirmado".
+- Vharok y las siete mascotas son diseños propios del clan. No se agregan personajes, logos ni arte de Bungie ni de otras marcas.
+- Autor de los cambios: `thesevensins <374832502+thesevensins@users.noreply.github.com>`. Nunca un correo personal.
+- El dueño autorizó subir directo a `main`. Nunca con push forzado.
+
+## Este repositorio es público
+
+No escribas aquí contraseñas, claves, correos personales, enlaces de WhatsApp o de invitación, webhooks de Discord ni conversaciones o datos de miembros.
