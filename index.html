@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="es-MX"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Reinicio Semanal Seven Sins</title>
+<meta name="claude:search" content="Página semanal del clan The Seven Sins con el reinicio de Destiny 2: incursiones, mazmorras, Panteón, Gran Maestro, arma de Zavala, evento de la semana y rotación de Distorsiones por hora. Tiene cuenta regresiva, lista para marcar lo que ya jugaste y un botón para copiar el resumen. Fondo animado con un caballero nigromante original frente a un arco en ruinas y ocho mascotas chibi que hablan al tocarlas. Weekly reset, rotación semanal, tracker.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a0710">
+<link rel="icon" href="icono-192.png">
+<link rel="apple-touch-icon" href="icono-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Arte: Vharok, un caballero nigromante original del clan, frente a un arco en ruinas con siete emblemas, uno por pecado. Los colores salen de los siete símbolos del clan. Es un paisaje nocturno, por eso hay un solo tema oscuro. */
+:root{color-scheme:dark;
+  --bg:#0a0710;--panel:rgba(20,15,31,.93);--panel2:#1d162c;--line:#382d4d;--fg:#f1ecf5;--muted:#b9afc8;--moon:#efe3cb;
+  --soberbia:#e3d3ab;--ira:#ff6470;--lujuria:#b996ff;--envidia:#5fd8e2;--avaricia:#7db1ff;--gula:#7ed291;--pereza:#ff9a56;
+  --head:'Cinzel','Palatino Linotype',Georgia,serif;--body:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 var(--body);overflow-x:clip}
+a{color:var(--lujuria)}a:hover{color:#fff}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--moon);outline-offset:3px}
+.wrap{position:relative;z-index:2;max-width:1160px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-bottom:48px}
+
+/* Fondo: capas fijas; solo se mueven con transform */
+#scene{position:fixed;inset:0;z-index:0;overflow:hidden;background:#0a0710;pointer-events:none}
+#scene>svg,#scene>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#scene>svg{overflow:hidden}
+#fig .breathe{animation:breathe 9s ease-in-out infinite}
+@keyframes breathe{50%{transform:translateY(-7px)}}
+#scene{--s1:#54214d;--s2:#c04a3e;--s3:#ffab5e;--s4:#ffe3a6;--cape:#6d2140}
+#scene stop{transition:stop-color 1.8s}.s1{stop-color:var(--s1)}.s2{stop-color:var(--s2)}.s3{stop-color:var(--s3)}.s4{stop-color:var(--s4)}.cape{stop-color:var(--cape)}
+.soul{fill:var(--s4)}
+#sword{transition:transform 1.1s cubic-bezier(.3,1.3,.5,1)}
+#fig .mane{transform-origin:0 300px;animation:mane 5.5s ease-in-out infinite}
+@keyframes mane{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg) scaleX(1.04)}}
+#fig .lid{transition:opacity .9s}
+#fig .open{opacity:0;transition:opacity .9s}
+#fig.awake .lid{opacity:0}#fig.awake .open{opacity:1}
+#fig .iris{transition:transform .6s ease-out}
+#veil{position:fixed;inset:0;z-index:1;background:#0a0710;opacity:0;pointer-events:none}
+
+/* Portada */
+header.top{min-height:min(100svh,940px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:48px 0 40px}
+.clan{margin:0 0 10px;color:var(--moon);font-weight:600}
+h1{font:700 clamp(34px,3.6vw,56px)/1.08 var(--head);margin:0;text-wrap:balance;text-shadow:0 2px 24px #0a0710}
+.sub{margin:14px 0 0;font-size:19px;text-shadow:0 1px 12px #0a0710}
+.count{display:flex;gap:26px;margin:30px 0 0}
+.unit b{display:block;font:700 clamp(48px,6vw,72px)/1 var(--head);font-variant-numeric:tabular-nums lining-nums;color:var(--moon);text-shadow:0 2px 20px #0a0710}
+.unit span{color:var(--muted);font-size:15px}
+.small{color:var(--muted);font-size:15px;margin:12px 0 0;max-width:42ch;text-shadow:0 1px 10px #0a0710}
+.live{display:flex;align-items:center;gap:12px;margin:26px 0 0;padding:8px 18px 8px 8px;background:var(--panel);border:1px solid var(--c,var(--line));border-radius:16px;text-decoration:none;color:var(--fg);line-height:1.3}
+.live svg{width:52px;height:60px;flex:none}
+.live small{display:block;color:var(--muted);font-size:14px}
+.upd{margin:18px 0 0;color:var(--muted);font-size:15px;text-shadow:0 1px 10px #0a0710}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 0}
+.btn{min-height:46px;padding:10px 20px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);font-weight:600;font-size:16px;text-decoration:none;color:var(--fg)}
+.btn:hover{border-color:var(--moon);color:#fff}
+.btn.main{background:var(--moon);border-color:var(--moon);color:#1c1428}
+.btn.main:hover{background:#fff;color:#1c1428}
+.late{display:none;margin:24px 0 0;padding:14px 18px;border-radius:14px;background:#3a2414;border:1px solid var(--pereza);max-width:56ch}
+.late.show{display:block}
+
+nav{position:sticky;top:10px;z-index:4;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;width:fit-content;max-width:100%;margin:0 auto 40px;padding:6px;border-radius:999px;background:#0d0916;border:1px solid var(--line)}
+nav a{flex:none;padding:10px 16px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:15px;font-weight:600}
+nav a:hover{color:#fff}nav a[aria-current=true]{background:var(--moon);color:#1c1428}
+
+/* Secciones */
+/* Cada sección es una hoja con su propio color; entre hoja y hoja se asoma Vharok */
+.band{--c:var(--soberbia);--t:#1b1630;position:relative;margin:0 0 88px;padding:clamp(26px,4vw,48px);border-radius:28px;background:var(--t)}
+.b-sem{--c:var(--lujuria);--t:#191430}
+.b-dis{--t:#130f1e;--t:color-mix(in srgb,var(--c) 11%,#0e0b17)}
+.b-arm{--c:var(--soberbia);--t:#241d17}
+#tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+#tabs button{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:none;font-weight:600;font-size:15.5px}
+#tabs button:hover{border-color:var(--c)}#tabs button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#1c1428}
+#arms summary{padding:10px 0;line-height:1.3}#arms summary small{display:block;color:var(--muted);font-size:15px;font-weight:400}
+.bon{margin:0 0 14px}.bon>b{display:block;font-size:19px;line-height:1.3}
+.bon p{margin:8px 0 0!important;display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;color:#e4dcec!important;font-size:15.5px!important;line-height:1.45!important}
+.bon p span{color:var(--c);font-weight:700}.bon p.x{display:block;color:var(--muted)!important}
+#arms .bon>b{display:none}
+.now .armor{margin:14px 0 4px;color:var(--muted);font-size:15.5px}
+.foot details h4{margin:18px 0 4px;font:700 15.5px/1.3 var(--body);color:var(--c)}.foot .of{margin:10px 0 0!important;font-size:14.5px}
+.b-pro{--c:var(--avaricia);--t:#0e1a30}
+.b-est{--c:var(--gula);--t:#0f211d}
+.b-glo{--c:var(--pereza);--t:#26160f}
+.b-cla{--c:var(--ira);--t:#260f1c}
+.band>h2{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-items:center;margin:0 0 20px;color:#fff}
+.band>h2 .ic{grid-row:1/3;width:46px;height:46px;color:var(--c)}
+.band>h2 small{grid-column:2;margin:2px 0 0;color:var(--c)}
+.band .card,.band .tablewrap,.band .rank,.band .dist,.band .fold{background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.1)}
+.band .lead,.band .src{text-shadow:none}.band .lead{color:#ded6e8;margin-bottom:24px}
+.band>.src:last-child{margin-bottom:0}
+h2{font:700 clamp(25px,3.2vw,36px)/1.2 var(--head);margin:0 0 12px;text-wrap:balance}
+h2 small::first-letter{text-transform:uppercase}
+h2 small{display:block;font:500 16px/1.4 var(--body);color:var(--muted)}
+.lead{margin:0 0 28px;max-width:64ch;font-size:18px;text-shadow:0 1px 10px #0a0710}
+.done-line{margin:0;color:var(--muted)}
+
+/* Tarjetas (las de la semana las reescribe la tarea de cada martes) */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:52px 24px;margin-top:64px}
+.grid.calm{gap:24px;margin-top:24px}
+.card{--c:var(--soberbia);position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px 26px 24px;transition:border-color .2s}
+.card:hover{border-color:var(--c)}
+.card[data-k=raid]{--c:var(--soberbia)}.card[data-k=dung]{--c:var(--lujuria)}.card[data-k=pan]{--c:var(--ira)}
+.card[data-k=gm]{--c:var(--pereza)}.card[data-k=gear]{--c:var(--envidia)}.card[data-k=pvp]{--c:var(--avaricia)}.card[data-k=info]{--c:var(--gula)}
+.card h3{margin:0;font:700 17px/1.3 var(--body);color:var(--c)}
+.card .what{margin:6px 0 20px;color:var(--muted);font-size:15px;line-height:1.5}
+.card:has(.pet) h3{padding-right:98px;min-height:66px}
+.card ul{margin:0;padding:0;list-style:none;display:grid;gap:16px}
+.card li{line-height:1.2}
+.es{display:block;font:700 21px/1.25 var(--body);color:#fff}
+.en{display:block;color:var(--muted);font-size:15px;margin-top:4px}
+.card p{margin:18px 0 0;color:var(--muted);font-size:15px;line-height:1.6}
+.card p.fg{color:var(--fg);font-size:16.5px;margin-top:12px}
+.pet{position:absolute;right:16px;top:-50px;width:98px}
+.talk{display:block;border:0;background:none;padding:0;margin:0;text-align:center;line-height:1.3;border-radius:16px;color:inherit}
+.talk:hover svg{transform:translateY(-3px)}.talk svg{transition:transform .2s}
+#say{position:absolute;z-index:5;max-width:250px;padding:11px 16px;border-radius:16px;background:#fff8ea;color:#1c1428;font-weight:600;font-size:15.5px;line-height:1.35;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .18s,transform .18s}
+#say.on{opacity:1;transform:none}
+#say::after{content:"";position:absolute;left:var(--tip,50%);bottom:-8px;margin-left:-9px;border:9px solid transparent;border-top-color:#fff8ea;border-bottom:0}
+#parade{position:fixed;z-index:6;left:0;right:0;bottom:0;padding:26px 12px max(14px,env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,#0a0710 45%);text-align:center;pointer-events:none;visibility:hidden;transform:translateY(105%);transition:transform .6s cubic-bezier(.2,1.2,.4,1),visibility 0s .6s}
+#parade.on{visibility:visible;transform:none;transition:transform .6s cubic-bezier(.2,1.2,.4,1)}
+#parade p{margin:0 0 6px;font:700 clamp(24px,5vw,36px)/1.15 var(--head)}
+#parade div{display:flex;justify-content:center;align-items:flex-end;gap:1vw}
+#parade svg{width:min(11%,92px);height:auto;overflow:visible;animation:hop .7s ease-in-out infinite}
+#parade svg:nth-child(2n){animation-delay:-.35s}
+@keyframes hop{50%{transform:translateY(-14px)}}
+.pet svg{display:block;width:98px;height:118px;overflow:visible}
+.sin{display:block;font-weight:700;font-size:14px;line-height:1.3;color:var(--c)}
+.tick{margin-top:auto;align-self:flex-start;display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 14px 6px 8px;border-radius:12px;border:1px solid var(--line);background:none;font-size:15px;font-weight:500;}
+.tick::before{content:"";width:24px;height:24px;border-radius:7px;border:2px solid var(--c);flex:none}
+.tick:hover{border-color:var(--c)}
+.tick[aria-pressed=true]::before{background:var(--c) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12l5 5 9-10' fill='none' stroke='%23140f1f' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+.card p+.tick,.card ul+.tick{margin-top:auto}
+
+.note{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin:28px 0 0}
+.note strong{color:var(--gula)}
+
+/* Mascotas chibi */
+.bob{animation:bob 3.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.eyes{transform-box:fill-box;transform-origin:center;animation:blink 5.2s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 2.6s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
+.card:nth-child(2n) .bob,.card:nth-child(2n) .eyes{animation-delay:-1.3s}.card:nth-child(3n) .bob,.card:nth-child(3n) .eyes{animation-delay:-2.2s}
+
+/* Distorsiones */
+.dist{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);background:var(--panel);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.now{padding:30px;display:flex;flex-direction:column;background:rgba(0,0,0,.28)}
+.now .tag{font-weight:600;color:var(--c)}
+.now .name{font:700 clamp(28px,3.6vw,42px)/1.12 var(--head);margin:6px 0 0}
+.now .en:empty{display:none}
+.now .armor{margin-top:12px}
+.now .host{display:flex;justify-content:center;flex:1;align-items:center;padding:20px 0 12px}
+.now .host svg{width:min(210px,58%);height:auto;overflow:visible}
+.bar{height:10px;border-radius:9px;background:#0a0710;overflow:hidden}
+.bar i{display:block;height:100%;width:100%;transform-origin:0 0;background:var(--c)}
+.left{margin:12px 0 0;color:var(--muted)}
+.left b{color:#fff;font-size:22px;font-variant-numeric:tabular-nums}
+.hours{padding:24px 18px 18px}
+.hours h3{margin:0 12px 2px;font:700 19px/1.3 var(--body)}
+.hours>p{margin:0 12px 10px;color:var(--muted);font-size:15px}
+.hr{display:grid;grid-template-columns:34px minmax(0,1fr) auto 24px;gap:12px;align-items:center;width:100%;min-height:52px;padding:6px 12px;border:0;border-radius:12px;background:none;text-align:left;line-height:1.25}
+.hr:hover,.hr.cur{background:rgba(255,255,255,.08)}
+.hr .ic{width:30px;height:30px;color:var(--c)}
+.hr b{font-weight:600}.hr .t{color:var(--muted);font-size:15px;font-variant-numeric:tabular-nums}
+.hr .st{width:22px;height:22px;fill:none;stroke:#7d7290;stroke-width:1.8}
+.hr[aria-pressed=true] .st{fill:var(--moon);stroke:var(--moon)}
+.fav{margin:12px 12px 0;padding:12px 16px;border-radius:12px;background:#0a0710;font-size:15.5px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin-top:24px}
+.wp{margin-top:4px}
+.card ul.wp{gap:0}
+.card .wp li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:16px}
+.wp li span:first-child{font-weight:600}.wp li span:last-child{color:var(--muted)}
+
+/* Próximas semanas */
+.tablewrap{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:6px 24px;margin-top:24px}
+table{border-collapse:collapse;width:100%}
+th{text-align:left;color:var(--muted);font-size:15px;font-weight:500;padding:14px 16px 10px 0}
+td{padding:18px 16px 18px 0;border-top:1px solid var(--line);vertical-align:top;line-height:1.4}
+td.d{font-weight:700;font-size:18px;color:var(--c);white-space:nowrap}
+td:not(.d){font-weight:500}td .en{font-weight:400}
+.src{font-size:15px;color:var(--muted);max-width:80ch;margin-top:18px;text-shadow:0 1px 8px #0a0710}
+.src li{margin:8px 0}
+dl.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:26px 36px;margin:24px 0 0;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px}
+dl.gl dt{font:700 17px/1.3 var(--body);color:var(--c)}
+dl.gl dd{margin:6px 0 0;color:var(--muted);font-size:16px}
+.ranks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:24px;margin-top:24px}
+.rank{display:flex;gap:20px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px 24px}
+.rank>span{flex:none}
+.rank svg{display:block;width:84px;height:112px;overflow:visible}
+.rank h3{margin:0;font:700 17px/1.3 var(--body);color:var(--c)}
+.rank p{margin:6px 0 0;color:var(--muted);font-size:16px;line-height:1.5}.rank .who{margin-top:2px;color:#fff;font:700 21px/1.3 var(--body)}
+.gang{margin-top:36px;text-align:center}.gang p{margin:0 0 16px;color:#ded6e8}
+.fold{border:1px solid var(--line);border-radius:16px;padding:2px 20px;margin-top:20px;background:var(--panel)}
+summary{cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:9px;height:9px;margin:0 4px 4px 0;border:solid var(--c,#fff);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .2s}
+details[open]>summary::after{transform:translateY(4px) rotate(225deg)}
+.fold>:last-child{margin-bottom:20px}
+.stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px;align-items:start}.stack .fold{margin:0}
+.stack p{margin:0 0 18px;color:#ded6e8;font-size:16px}
+.foot{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:auto;padding-top:20px}
+.foot details{order:2}.foot details[open]{flex-basis:100%}
+.foot summary{justify-content:flex-start;min-height:44px;color:var(--c);font-size:15px;padding:0 4px}
+.foot details p{margin:0 0 10px}
+footer{margin-top:64px;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;color:var(--muted);font-size:15px}
+#crew{display:flex;justify-content:center;gap:clamp(2px,1.4vw,16px);width:100%}
+#crew{flex-wrap:wrap;row-gap:18px}
+#crew .talk{width:clamp(72px,8vw,92px)}
+#crew{color:var(--fg)}footer h2{color:var(--fg)}
+#crew svg{display:block;width:76px;height:auto;margin:0 auto 4px;overflow:visible}
+.now .host{flex-direction:column}.now .host .sin{font-size:18px;margin-top:4px}
+footer p{margin:0;max-width:62ch}
+
+@media(max-width:899px){
+  nav{margin-left:0}
+  header.top{justify-content:flex-start;padding-top:var(--hz,112vw);min-height:0}
+  .dist{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+  .count{gap:20px}.acts .btn{flex:1 1 100%;text-align:center}.live{width:100%}
+  .band{margin-bottom:64px;padding:26px 18px;border-radius:24px;margin-left:-10px;margin-right:-10px}.band .card{padding:22px 20px 20px}.band>h2 .ic{width:38px;height:38px}
+  .tablewrap{padding:4px 20px}
+  thead{display:none}tr{display:grid;padding:18px 0;border-top:1px solid var(--line)}tbody tr:first-child{border:0}
+  td{border:0;padding:6px 0}td:nth-child(2)::before{content:"Incursiones";display:block;color:var(--muted);font-size:14px}td:nth-child(3)::before{content:"Mazmorras";display:block;color:var(--muted);font-size:14px}
+}
+.quiet #parade svg,.quiet .mane,.quiet .breathe,.quiet .bob,.quiet .eyes,.quiet .sway{animation:none!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#parade,#say{transition:none}#parade svg,#fig .mane,.breathe,.bob,.eyes,.sway{animation:none!important}#fig *{transition:none!important}}
+</style></head><body>
+
+<div id="scene" aria-hidden="true">
+  <svg id="sky"></svg>
+  <svg id="fig"></svg>
+  <svg id="land"></svg>
+  <canvas id="fx"></canvas>
+</div>
+<div id="veil" aria-hidden="true"></div>
+
+<div class="wrap">
+<header class="top">
+  <p class="clan">The Seven Sins, clan de Destiny 2</p>
+  <h1>Reinicio semanal</h1>
+  <p class="sub">Semana del <strong id="week-label">22 al 29 de diciembre de 2026</strong></p>
+  <div class="count" role="timer" aria-live="off" aria-label="Tiempo para el próximo reinicio">
+    <div class="unit"><b id="cd-d">0</b><span>días</span></div>
+    <div class="unit"><b id="cd-h">00</b><span>horas</span></div>
+    <div class="unit"><b id="cd-m">00</b><span>minutos</span></div>
+  </div>
+  <p class="small">Para el reinicio del <span id="next-label">martes, 11:00 am (hora del centro de México)</span></p>
+  <p class="late" id="late">Ya pasó el reinicio de este martes y la página todavía muestra la semana anterior. Se actualiza sola cerca de la 1:20 pm (hora del centro de México).</p>
+  <a class="live" id="live" href="#distorsiones"><span id="live-pet"></span><span><small>Distorsión de esta hora</small><b id="live-name">Calculando</b><small id="live-left"></small></span></a>
+  <div class="acts">
+    <button class="btn main" id="copy" type="button">Copiar resumen para el clan</button>
+    <button class="btn" id="calm" type="button" aria-pressed="false">Pausar animación</button>
+  </div>
+  <p class="upd">Datos actualizados el <span id="upd">22 dic 2026</span>. <span id="hint">Toca a Vharok.</span></p>
+</header>
+
+<nav aria-label="Secciones">
+  <a href="#semana">Semana</a><a href="#distorsiones">Distorsiones</a><a href="#armaduras">Armaduras</a><a href="#proximas">Próximas</a><a href="#estado">Juego</a><a href="#glosario">Glosario</a><a href="#clan">Clan</a>
+</nav>
+
+<section class="band b-sem" data-ic="lujuria">
+<!-- SEMANA:INICIO -->
+<h2 id="semana">Esta semana <small>actividades destacadas</small></h2>
+<div class="grid">
+  <article class="card" data-k="raid"><h3>Incursiones destacadas</h3>
+    <p class="what">Misión larga para 6 jugadores, con jefes y mecánicas.</p>
+    <ul>
+      <li><span class="es">Caída del Rey</span><span class="en">King's Fall</span></li>
+      <li><span class="es">Jardín de la Salvación</span><span class="en">Garden of Salvation</span></li>
+    </ul>
+    <p>Confirmado: d2rad.com (verificado con la API de Bungie) y Kyber's Corner coinciden.</p></article>
+  <article class="card" data-k="dung"><h3>Mazmorras destacadas</h3>
+    <p class="what">Misión para 3 jugadores, más corta que una incursión.</p>
+    <ul>
+      <li><span class="es">Anfitrión Vespertino</span><span class="en">Vesper's Host</span></li>
+      <li><span class="es">Profecía</span><span class="en">Prophecy</span></li>
+    </ul>
+    <p>Confirmado: d2rad.com (verificado con la API de Bungie) y Kyber's Corner coinciden.</p></article>
+  <article class="card" data-k="pan"><h3>Panteón</h3>
+    <p class="what">Una serie de jefes de incursiones, uno tras otro.</p>
+    <ul>
+      <li><span class="es">Gahlran (Reprise)</span><span class="en">Reprise: Gahlran</span></li>
+      <li><span class="es">Warpriest (Encore)</span><span class="en">Encore: Warpriest</span></li>
+    </ul>
+    <p>Según Kyber's Corner (una sola fuente).</p></article>
+  <article class="card" data-k="gm"><h3>Gran Maestro (Vanguardia)</h3>
+    <p class="what">La dificultad más alta de la Vanguardia, para 3 jugadores.</p>
+    <ul><li><span class="es">Exodus Crash</span><span class="en">Gran Maestro de la semana</span></li></ul>
+    <p>Recompensa de enfoque extra: Ouster Engine (lanzagranadas).<br>Recompensa del reto semanal: no confirmada.<br>Según Kyber's Corner (una sola fuente).</p></article>
+  <article class="card" data-k="gear"><h3>Arma de Zavala</h3>
+    <p class="what">Arma semanal que da el comandante Zavala.</p>
+    <ul><li><span class="es">Duty Bound</span><span class="en">Fusil automático (auto rifle) de nivel 5</span></li></ul>
+    <p>Las tiradas disponibles cambian cada semana. Según Kyber's Corner.</p></article>
+  <article class="card" data-k="pvp"><h3>Evento de la semana</h3>
+    <p class="what">Competitivo (PvP).</p>
+    <ul><li><span class="es">Pruebas de Osiris</span><span class="en">Trials of Osiris</span></li></ul>
+    <p>Corre desde el reset del viernes (25 de diciembre, 11:00 am, hora del centro de México) hasta el reinicio del martes 29 de diciembre. Esta semana no hay Estandarte de Hierro (Iron Banner) confirmado. Según Kyber's Corner.</p></article>
+</div>
+<!-- SEMANA:FIN -->
+</section>
+
+<section class="band b-dis" id="band-dis" data-ic="envidia">
+<h2 id="distorsiones">Distorsiones <small>cambian cada hora</small></h2>
+<p class="lead">Cada hora se distorsiona un destino: salen más enemigos, los eventos son más difíciles y su botín sube un nivel. Son siete destinos y la vuelta completa dura siete horas.</p>
+<div class="dist">
+  <div class="now" id="now-card">
+    <span class="tag">Distorsionado ahora</span>
+    <div class="name" id="d-name">Calculando</div>
+    <span class="en" id="d-en"></span>
+    <div class="armor" hidden><b id="d-armor"></b></div>
+    <p class="armor">Armadura que sube de nivel</p>
+    <div id="d-set"></div>
+    <div class="host" id="d-pet"></div>
+    <div class="bar" aria-hidden="true"><i id="d-bar"></i></div>
+    <p class="left">Cambia en <b id="d-left">--:--</b></p>
+  </div>
+  <div class="hours">
+    <h3>Las próximas siete horas</h3>
+    <p>Hora del centro de México. Toca un destino para ver cuánto le falta. No manda avisos: el conteo se ve aquí.</p>
+    <div id="hours"></div>
+    <p class="fav" id="fav" hidden></p>
+  </div>
+</div>
+<details class="fold"><summary>Qué se gana y qué armas caen</summary>
+<div class="how" style="margin-top:4px">
+  <article class="card" data-k="info"><h3>Qué mejora una Distorsión</h3>
+    <p class="fg">Los eventos públicos normales pasan de botín de nivel 3 a nivel 4, y los heroicos de nivel 4 a nivel 5. Cada destino tiene su propio set de armadura, que es lo más fácil de conseguir en esa hora.</p></article>
+  <article class="card" data-k="gear"><h3>Armas de Distorsión</h3>
+    <p class="what">Caen en cualquier destino distorsionado. Puedes sintonizar una a la vez para que salga más seguido.</p>
+    <ul class="wp">
+      <li><span>DECATUR 02</span><span>Fusil automático</span></li>
+      <li><span>TAHOMA 01</span><span>Fusil de fusión</span></li>
+      <li><span>IRONWOOD 03</span><span>Cañón de mano</span></li>
+      <li><span>DIABLERETS 06</span><span>Ametralladora</span></li>
+      <li><span>ALLEN 05</span><span>Francotirador</span></li>
+      <li><span>DEADHORSE 04</span><span>Subfusil</span></li>
+    </ul></article>
+</div>
+<p class="src">La rotación se calcula con el orden y la hora que reportan dos rastreadores de la comunidad (Kyber's Corner y We Want Destiny 3). No es un dato oficial de Bungie: si cambian el orden, se corrige aquí.</p>
+</details>
+</section>
+
+<section class="band b-arm" data-ic="soberbia">
+<h2 id="armaduras">Armaduras y sus beneficios <small>lo que ganas al usar 2 o 4 piezas del mismo conjunto</small></h2>
+<p class="lead">Usar piezas del mismo conjunto activa mejoras pasivas: una con 2 piezas y otra con 4. Puedes combinar dos conjuntos, 2 y 2.</p>
+<div id="tabs" role="group" aria-label="Filtrar conjuntos">
+  <button type="button" data-t="now" aria-pressed="true">Esta semana</button><button type="button" data-t="d">Destinos</button><button type="button" data-t="r">Incursiones</button><button type="button" data-t="m">Mazmorras</button><button type="button" data-t="p">PvP</button>
+</div>
+<div class="stack" id="arms"></div>
+<p class="src">Resumido con nuestras palabras a partir de <a href="https://www.light.gg/armor/set-bonuses/" target="_blank" rel="noopener">light.gg</a>, <a href="https://www.blueberries.gg/armor/armor-set-bonus/" target="_blank" rel="noopener">Blueberries.gg</a> y <a href="https://gamerant.com/destiny-2-armor-set-bonuses/" target="_blank" rel="noopener">Game Rant</a>. El texto exacto de cada bono sale en el juego, en los detalles de la pieza.</p>
+</section>
+
+<section class="band b-pro" data-ic="avaricia">
+<!-- PROXIMAS:INICIO -->
+<h2 id="proximas">Próximas semanas <small>estimado</small></h2>
+<div class="tablewrap"><table>
+  <thead><tr><th>Semana</th><th>Incursiones</th><th>Mazmorras</th></tr></thead>
+  <tbody>
+    <tr><td class="d">29 dic – 5 ene</td><td>Raíz de las Pesadillas, Cripta de la Piedra Profunda<span class="en">Root of Nightmares · Deep Stone Crypt</span></td><td>Doctrina Desgarrada, Garras de la Avaricia<span class="en">Sundered Doctrine · Grasp of Avarice</span></td></tr>
+    <tr><td class="d">5 – 12 ene</td><td>El Fin de Crota, Cámara de Cristal<span class="en">Crota's End · Vault of Glass</span></td><td>Trono Despedazado, Dualidad<span class="en">Shattered Throne · Duality</span></td></tr>
+    <tr><td class="d">12 – 19 ene</td><td>El Filo de la Salvación, Juramento del Discípulo<span class="en">Salvation's Edge · Vow of the Disciple</span></td><td>Foso de la Herejía, Espira de la Vigía<span class="en">Pit of Heresy · Spire of the Watcher</span></td></tr>
+    <tr><td class="d">19 – 26 ene</td><td>Último Deseo, Caída del Rey<span class="en">Last Wish · King's Fall</span></td><td>Profecía, Espectros de las Profundidades<span class="en">Prophecy · Ghosts of the Deep</span></td></tr>
+  </tbody></table></div>
+<p class="src">Estas semanas son predicciones de d2rad.com a partir de la secuencia observada, no vienen confirmadas por Bungie. No hay fecha confirmada para el próximo Estandarte de Hierro. Cada martes se corrigen con lo real.</p>
+<!-- PROXIMAS:FIN -->
+</section>
+
+<section class="band b-est" data-ic="gula">
+<!-- CAMBIOS:INICIO -->
+<h2 id="estado">Cambios y estado del juego</h2>
+<div class="grid">
+  <article class="card" data-k="info"><h3>Sin parches nuevos</h3>
+    <p class="fg">Destiny 2 terminó su desarrollo en vivo. La última actualización de contenido (Monument of Triumph, 9.7.0) salió el 9 de junio de 2026 y el último hotfix se publicó el 7 de julio de 2026. Siguen los servidores y las rotaciones semanales. Si Bungie corrige algo urgente, aparecerá aquí.</p></article>
+  <article class="card" data-k="info"><h3>Colecta de la Bungie Foundation</h3>
+    <p class="fg">Según Kyber's Corner, la colecta Lightkeeper Collection Vol. 2 de la Bungie Foundation sigue activa hasta el 31 de diciembre a las 11:59 pm, hora del Pacífico (una sola fuente).</p></article>
+  <article class="card" data-k="info"><h3>Lo que sigue rotando</h3>
+    <p class="fg">Incursiones y mazmorras destacadas cada semana, Panteón, Gran Maestro, Distorsiones cada hora, Estandarte de Hierro cada cuatro semanas y Pruebas de Osiris los demás fines de semana.</p></article>
+  <article class="card" data-k="info"><h3>Campañas que regresan: estimado 2028</h3>
+    <p class="fg">El 29 de octubre de 2026, en su primer Community Update, Bungie dijo que trabaja para sacar de la bóveda las campañas de Red War, Forsaken, Curse of Osiris y Warmind, con sus strikes, guaridas de incursión e incursiones completas, más Menagerie. La preproducción duraría hasta enero o febrero de 2027 y la producción unos 12 meses, así que el regreso sería a principios de 2028. Es un estimado, no una fecha firme.</p></article>
+</div>
+<!-- CAMBIOS:FIN -->
+</section>
+
+<section class="band b-glo" data-ic="pereza">
+<h2 id="glosario">Qué significa cada cosa <small>toca una palabra para ver qué es</small></h2>
+<dl class="gl">
+  <div><dt>Incursión (raid)</dt><dd>La actividad más larga y difícil en equipo, para 6 jugadores. Conviene ir en grupo y con micrófono.</dd></div>
+  <div><dt>Mazmorra (dungeon)</dt><dd>Parecida a una incursión, pero para 3 jugadores y más corta.</dd></div>
+  <div><dt>Destacada</dt><dd>Esa semana la actividad da mejor botín que de costumbre. Es buen momento para jugarla.</dd></div>
+  <div><dt>Panteón</dt><dd>Reto que junta varios jefes de incursiones seguidos.</dd></div>
+  <div><dt>Gran Maestro</dt><dd>La dificultad más alta de la Vanguardia. Pide buen nivel y un build cuidado.</dd></div>
+  <div><dt>Distorsión</dt><dd>Evento por hora que sube el nivel del botín en un destino del sistema solar.</dd></div>
+  <div><dt>Nivel (Tier)</dt><dd>Qué tan buena es la pieza. Nivel 5 es lo máximo y trae las mejores tiradas.</dd></div>
+  <div><dt>Reinicio semanal</dt><dd>Cada martes a las 11:00 am (hora del centro de México) cambian las actividades de la semana.</dd></div>
+</dl>
+</section>
+
+<section class="band b-cla" data-ic="ira">
+<h2 id="clan">¿A quién le escribo? <small>los rangos del clan en Discord</small></h2>
+<div class="ranks">
+  <div class="rank" style="--c:var(--soberbia)"><span data-pet="soberbia"></span><div><h3>Soberbia, líder</h3><p class="who">ElHyperZ</p><p>Dirige el clan. Búscalo para temas del servidor, invitaciones o cualquier problema.</p></div></div>
+  <div class="rank" style="--c:var(--ira)"><span data-pet="ira"></span><div><h3>Ira, admins</h3><p class="who">El Kekón y Silver_NDT</p><p>Reciben a los nuevos, asignan los rangos y te ayudan con dudas del día a día.</p></div></div>
+  <div class="rank" style="--c:var(--avaricia)"><span data-pet="avaricia"></span><div><h3>Avaricia, miembros</h3><p>Ya son parte del clan. Con este rango ves la zona del clan y el enlace al grupo de WhatsApp.</p></div></div>
+  <div class="rank" style="--c:var(--pereza)"><span data-pet="pereza"></span><div><h3>Pereza, nuevos</h3><p>El rango con el que llegas. Preséntate en el canal de presentaciones y el líder o un admin te sube a Avaricia.</p></div></div>
+</div>
+
+<div class="gang"><p>Tócalos, cada uno tiene algo que decir.</p><div id="crew"></div></div>
+</section>
+
+<details class="fold"><summary>Fuentes</summary>
+<div class="src">
+  <ul>
+    <li><a href="https://kyberscorner.com/destiny-2-weekly-reset-dec-22-2026/" target="_blank" rel="noopener">Kyber's Corner, reinicio del 22 al 29 de diciembre (incursiones, mazmorras, Panteón, Gran Maestro, Zavala, evento de fin de semana)</a></li>
+    <li><a href="https://d2rad.com/" target="_blank" rel="noopener">D2 RAD Rotation (incursiones y mazmorras destacadas, y próximas semanas estimadas)</a></li>
+    <li><a href="https://kyberscorner.com/destiny-2-distortions-tracker/" target="_blank" rel="noopener">Kyber's Corner, rastreador de Distorsiones</a></li>
+    <li><a href="https://wewantdestiny3.com/distortion-tracker/" target="_blank" rel="noopener">We Want Destiny 3, rastreador de Distorsiones</a></li>
+    <li><a href="https://gamerant.com/destiny-2-distortions-rotation-loot-tables/" target="_blank" rel="noopener">Game Rant, orden y botín de las Distorsiones</a></li>
+    <li><a href="https://godisageek.com/2026/10/destiny-2-unvaulting-2028/" target="_blank" rel="noopener">God is a Geek, anuncio de Bungie sobre las campañas que regresan (29 de octubre de 2026)</a></li>
+    <li><a href="https://kyberscorner.com/destiny-2-monument-of-triumph/" target="_blank" rel="noopener">Kyber's Corner, guía de Monument of Triumph (9.7.0)</a></li>
+    <li><a href="https://tech.yahoo.com/gaming/articles/patch-notes-destiny-2-final-164102482.html" target="_blank" rel="noopener">Notas del último hotfix de Destiny 2</a></li>
+    <li><a href="https://store.steampowered.com/bundle/72233/Destiny_2_The_Collection/?l=spanish" target="_blank" rel="noopener">Steam, nombres en español de incursiones y mazmorras</a></li>
+  </ul>
+  <p>Los nombres en español salen de las tiendas oficiales del juego; las armas y algunas actividades se dejan en inglés. Si algo no coincide con lo que ves en el juego, manda el juego.</p>
+</div></details>
+
+<footer>
+  <p>The Seven Sins. PvE, cualquier plataforma, cero presión.</p>
+  <p>Página de fans, sin relación con Bungie. Vharok y las siete mascotas son diseños propios del clan.</p>
+</footer>
+</div>
+<div id="say" role="status"></div>
+<div id="parade" role="status"><p></p><div aria-hidden="true"></div></div>
+<script>
+{
+const $=i=>document.getElementById(i), p2=n=>String(n).padStart(2,'0');
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const HEX={soberbia:'#e3d3ab',ira:'#ff6470',lujuria:'#b996ff',envidia:'#5fd8e2',avaricia:'#7db1ff',gula:'#7ed291',pereza:'#ff9a56'};
+const SINS=Object.keys(HEX);
+
+/* Emblemas del clan, simplificados, 24x24 */
+const line='fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+const ICON={
+ soberbia:'<path fill="currentColor" d="M4 20h16l2-12-5.4 4L12 3 7.4 12 2 8z"/>',
+ ira:'<path fill="currentColor" fill-rule="evenodd" d="M12 1c1 3 5 4 6 9 2 6-1 8-2 9v3H8v-3c-1-1-4-3-2-9 .4-2 1.600-3 2.600-4L9 9c2-2 3-5 3-8zM9 12a2 2 0 100 4 2 2 0 000-4zm6 0a2 2 0 100 4 2 2 0 000-4z"/>',
+ lujuria:`<path ${line} style="stroke-width:3.400" d="M15 4c-5-2-9 1-7 4s9 2 9 6-6 5-9 3"/><circle cx="16.500" cy="4.500" r="2.400" fill="currentColor"/>`,
+ envidia:`<path ${line} d="M2 12c5-7 15-7 20 0-5 7-15 7-20 0zM12 2v2M12 20v2M5 4l1.200 1.700M19 4l-1.200 1.700"/><circle cx="12" cy="12" r="3" fill="currentColor"/>`,
+ avaricia:`<path ${line} d="M12 3v17M7 21h10M3 7h18M5 7l-3 7h6zM19 7l-3 7h6z"/>`,
+ gula:'<path fill="currentColor" d="M3 22l3-10 5-7 2 3 8-5-3 6 3 2-6 2 1 3-4-1 1 4-4-1-2 4z"/>',
+ pereza:`<path ${line} d="M7 4a9.500 9.500 0 1010 0"/><path fill="currentColor" d="M12 1l2 8 3-3-1 8-4 5-4-5-1-8 3 3z"/>`};
+const icon=(k,c='ic')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
+
+/* Mascotas chibi: mismo cuerpo, distinto carácter */
+const eye=(x,y,rx,ry,c)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}"/><circle cx="${x-rx*.3}" cy="${y-ry*.4}" r="${rx*.34}" fill="#fff"/>`;
+const arc=(x,y,w,h,c)=>`<path d="M${x-w} ${y}q${w} ${h} ${w*2} 0" fill="none" stroke="${c}" stroke-width="3.500" stroke-linecap="round"/>`;
+const PET={
+ soberbia:{cloak:'#6d5c86',dark:'#493c60',hat:'<path d="M27 27L20 2l16 11L50-7l14 20L80 2l-7 25z" fill="#e3d3ab"/><path d="M50-7l14 20L80 2l-7 25H50z" fill="#b5a176"/><path d="M27 21h46v7H27z" fill="#8f7c56"/><circle cx="50" cy="13" r="4" fill="#6b4fa0"/>',
+  face:c=>`<g class="eyes">${eye(38,53,6,7,c)}${eye(62,53,6,7,c)}</g><path d="M29 47h17M54 47h17" stroke="#160f22" stroke-width="7"/>${arc(50,65,5,4,c)}`},
+ ira:{cloak:'#a8323f',dark:'#74202f',hat:'<g class="sway"><path d="M24 36C14 14 30 10 30-8c10 6 10 12 9 18 6-6 9-14 7-24 14 8 15 20 13 28 5-3 7-8 7-14 12 12 14 24 8 38z" fill="#ff6470"/><path d="M35 34c-4-10 5-13 6-22 7 6 6 11 5 15 5-3 7-7 7-12 9 7 10 13 8 20z" fill="#ffc27a"/></g>',
+  face:c=>`<g class="eyes">${eye(38,54,6,7,c)}${eye(62,54,6,7,c)}</g><path d="M28 42l19 9M72 42l-19 9" stroke="#160f22" stroke-width="7"/><path d="M40 69l4-4 4 4 4-4 4 4 4-4" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round"/>`},
+ lujuria:{cloak:'#6e47b8',dark:'#4a2c86',hat:'<path d="M24 26c-8-16 20-24 26-12s-18 12-10 20" fill="none" stroke="#b996ff" stroke-width="9" stroke-linecap="round"/><path d="M46 6c6-10 20-6 20 2s-12 10-18 6z" fill="#b996ff"/><circle cx="58" cy="5" r="2.400" fill="#160f22"/><path d="M66 9l8 2-6 2" stroke="#ff8fb0" stroke-width="2.400" fill="none"/>',
+  face:c=>`<g class="eyes">${eye(38,54,6.500,8,c)}</g>${arc(62,55,7,-7,c)}<path d="M29 44l-4-4M33 42l-2-5" stroke="${c}" stroke-width="2.600" stroke-linecap="round"/>${arc(50,66,6,6,'#ff8fb0')}<ellipse cx="29" cy="65" rx="5" ry="3" fill="#ff8fb0" opacity=".6"/><ellipse cx="71" cy="65" rx="5" ry="3" fill="#ff8fb0" opacity=".6"/>`},
+ envidia:{cloak:'#1f7f8c',dark:'#135560',hat:'<path d="M50-6v14M30 0l6 11M70 0l-6 11M15 13l12 8M85 13l-12 8" stroke="#5fd8e2" stroke-width="5" stroke-linecap="round"/>',
+  face:c=>`<g class="eyes"><path d="M27 56q23-24 46 0-23 22-46 0z" fill="#e9fbfc"/><circle cx="57" cy="56" r="10" fill="${c}"/><circle cx="58" cy="56" r="5" fill="#160f22"/><circle cx="54" cy="52" r="3" fill="#fff"/></g>${arc(50,75,5,-4,c)}`},
+ avaricia:{cloak:'#3767b0',dark:'#234579',hat:'<g class="sway"><path d="M50 26V0M22 2h56" stroke="#7db1ff" stroke-width="5" stroke-linecap="round"/><path d="M22 2l-8 15h16zM78 2l-8 15h16z" fill="none" stroke="#7db1ff" stroke-width="2.600"/><path d="M12 17h20q-10 12-20 0zM68 17h20q-10 12-20 0z" fill="#7db1ff"/><circle cx="19" cy="14" r="4" fill="#ffd76a"/><circle cx="26" cy="14" r="4" fill="#ffd76a"/></g>',
+  face:c=>`<g class="eyes"><circle cx="38" cy="54" r="8" fill="#ffd76a"/><circle cx="62" cy="54" r="8" fill="#ffd76a"/><path d="M38 50v8M62 50v8" stroke="#8a5f10" stroke-width="3.400" stroke-linecap="round"/></g>${arc(50,66,7,6,c)}`},
+ gula:{cloak:'#3f8a55',dark:'#285e39',hat:'<path d="M20 34L18 2l22 16zM80 34L82 2 60 18z" fill="#7ed291"/><path d="M25 26L24 11l11 9zM75 26l1-15-11 9z" fill="#285e39"/><path d="M42 20l8-12 8 12z" fill="#7ed291"/>',
+  face:c=>`<g class="eyes">${eye(38,50,6,7,c)}${eye(62,50,6,7,c)}</g><path d="M36 61h28q-2 17-14 17T36 61z" fill="#7a1f38"/><path d="M39 61l3.500 7 3.500-7zM54 61l3.500 7 3.500-7z" fill="#fff"/><path d="M44 74q6-6 12 0-6 5-12 0z" fill="#ff8fb0"/>`},
+ pereza:{cloak:'#b5602b',dark:'#7d3e19',hat:'<path d="M27 30C6 28 4 10 15 0c0 12 8 14 20 18zM73 30c21-2 23-20 12-30 0 12-8 14-20 18z" fill="#ff9a56"/><path d="M27 30C16 29 10 24 9 17c6 6 14 7 23 8zM73 30c11-1 17-6 18-13-6 6-14 7-23 8z" fill="#c9692f"/>',
+  face:c=>`${arc(37,54,8,7,c)}${arc(63,54,8,7,c)}<ellipse cx="50" cy="67" rx="4" ry="5" fill="${c}"/><g class="bob" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M84 30h9l-9 10h9M95 12h7l-7 8h7"/></g>`}};
+function pet(k,cls=''){const s=PET[k],c=HEX[k];return `<svg class="${cls}" viewBox="0 -14 100 134" aria-hidden="true">
+ <ellipse cx="50" cy="115" rx="27" ry="5" fill="#000" opacity=".45"/>
+ <g class="bob"><path d="M35 109v5M63 109v5" stroke="${s.dark}" stroke-width="13" stroke-linecap="round"/>
+ <path d="M34 72h32c10 10 16 25 17 36-10 6-56 6-66 0 1-11 7-26 17-36z" fill="${s.cloak}"/><path d="M58 72h8c10 10 16 25 17 36-5 3-15 4-23 5 5-13 4-28-2-41z" fill="${s.dark}"/>
+ <circle cx="27" cy="92" r="6.500" fill="${s.cloak}"/><circle cx="73" cy="92" r="6.500" fill="${s.dark}"/>
+ <g transform="translate(41 86) scale(.78)" style="color:${c}">${ICON[k]}</g>
+ <path d="M50 18c26 0 39 17 39 36S74 85 50 85 11 73 11 54s13-36 39-36z" fill="${s.cloak}"/><path d="M62 19c18 4 27 18 27 35 0 18-14 30-36 31 20-8 26-42 9-66z" fill="${s.dark}"/>
+ ${s.hat}<path d="M50 32c21 0 30 11 30 24S70 80 50 80 20 69 20 56s9-24 30-24z" fill="#160f22"/>${s.face(c)}</g></svg>`}
+const petV=()=>`<svg viewBox="0 -14 100 134" aria-hidden="true"><ellipse cx="50" cy="115" rx="30" ry="5" fill="#000" opacity=".45"/>
+ <g class="bob"><path d="M38 108v6M62 108v6" stroke="#14152b" stroke-width="14" stroke-linecap="round"/><path d="M32 70h36c12 12 18 28 19 40-12 6-62 6-74 0 1-12 7-28 19-40z" fill="#3a3160"/><path d="M58 70h10c12 12 18 28 19 40-6 3-16 5-26 5 5-14 4-31-3-45z" fill="#211b3c"/>
+ <g fill="#66709a" stroke="#14152b" stroke-width="2">${[[24,78,20],[34,82,8],[66,82,-8],[76,78,-20]].map(([x,y,a])=>`<path transform="translate(${x} ${y}) rotate(${a})" d="M-7-4c0 10 3 16 7 21 4-5 7-11 7-21z"/>`).join('')}</g>
+ <path d="M46-5C78-8 92 22 92 48c0 18-14 34-42 38C22 82 8 66 8 48 8 20 22-3 46-5z" fill="#4a4078"/><path d="M58-3C82 4 92 28 92 48c0 18-14 34-42 38 26-18 32-56 8-89z" fill="#2a2348"/>
+ <path d="M50 14c22 0 34 16 34 35S70 80 50 82C30 80 16 68 16 49s12-35 34-35z" fill="#0a0a16"/><path d="M50 19c19 0 29 13 29 30 0 14-12 26-29 29-17-3-29-15-29-29 0-17 10-30 29-30z" fill="#8a94b8"/><path d="M58 20c14 4 21 15 21 29 0 14-12 26-29 29 14-16 18-38 8-58z" fill="#4b547a"/>
+ <path d="M22 43c11 0 21 3 26 9l-3 8c-12 1-21-3-24-10zM78 43c-11 0-21 3-26 9l3 8c12 1 21-3 24-10z" fill="#04040a"/><g class="eyes"><path d="M27 48q11 0 17 7-13 2-17-7zM73 48q-11 0-17 7 13 2 17-7z" fill="#d9a8ff"/><circle cx="35" cy="51.500" r="1.900" fill="#fff"/><circle cx="65" cy="51.500" r="1.900" fill="#fff"/></g>
+ <path d="M21 42c12 0 22 3 29 10 7-7 17-10 29-10" fill="none" stroke="#dfe5f5" stroke-width="3.500"/><path d="M50 24l5 7-5 8-5-8z" fill="#d9a8ff" stroke="#dfe5f5" stroke-width="2"/>
+ ${SINS.map((k,i)=>`<rect x="${30.700+i*5.800}" y="${63-Math.abs(i-3)*.6}" width="3.300" height="${11-Math.abs(i-3)*2}" rx="1.600" fill="${HEX[k]}"/>`).join('')}
+ <path d="M90 34V114" stroke="#6b5fa0" stroke-width="4.500" stroke-linecap="round"/><path d="M90 4C74 8 72 28 81 36h18C108 28 106 8 90 4c9 9 9 20 4 25h-8C81 24 81 13 90 4z" fill="#dfe5f5"/><path class="sway" d="M90 10c5 7 6 12 3 16h-6c-3-4-2-9 3-16z" fill="#d9a8ff"/><circle cx="87" cy="88" r="6.500" fill="#66709a"/>
+ <g class="sway"><path d="M12 62c6 8 7 14 3 19H8c-4-5-2-11 4-19z" fill="#d9a8ff"/><circle cx="12" cy="75" r="3" fill="#fff"/></g><circle cx="14" cy="92" r="6.500" fill="#66709a"/></g></svg>`;
+const NAME=k=>k[0].toUpperCase()+k.slice(1), named=k=>`<button type="button" class="talk" data-s="${k}">${k==='vharok'?petV():pet(k)}<b class="sin" style="--c:${HEX[k]||'#d9c4ff'}">${NAME(k)}</b></button>`;
+$('crew').innerHTML=['vharok',...SINS].map(named).join('');
+document.querySelectorAll('.rank [data-pet]').forEach(e=>e.innerHTML=pet(e.dataset.pet));
+/* Frases: cada personaje tiene su repertorio y además comenta lo que pasa en ese momento. No se repiten hasta agotarlas */
+const SAY={
+ soberbia:['No me morí. Estaba probando el piso.','¿Cargar al equipo? Yo le digo liderazgo.','Revivan primero a los demás. Bueno, a mí.','La corona pesa, pero combina.','No fallé el salto. El borde se quitó.','Yo explico la mecánica. Luego la entiendo.','Mi peor partida es tu video de mejores jugadas.','No pido ayuda. Ofrezco la oportunidad de ayudarme.','Llegué primero al cofre. Es parte del plan.','El espejo de la Torre me debe una disculpa.','Hoy sí uso micrófono. El mundo lo necesita.','¿Quién quiere una foto conmigo? Hagan fila.','Mi build es perfecta. El juego es el que está mal.','Perdonen la demora, estaba eligiendo capa.'],
+ ira:['Un intento más. ¡Este sí es el último!','No estoy enojado. Así hablo.','¿Quién despertó al jefe?','¡TODOS a la placa! Por favor.','Conté hasta diez. Me morí en el siete.','El control se cayó solo. Dos veces.','Respiren. Yo no, ustedes.','Ese escudo tiene algo personal conmigo.','Hoy vine en paz. Duró cuatro minutos.','No grito, animo con volumen.','¿Mecánica? Yo le pego hasta que aprenda.','Si se rompe, no era tan fuerte.','Me enojo cinco minutos y luego los invito a otra.','El fuego amigo no existe. El amigo con fuego, sí.'],
+ lujuria:['Esa arma me guiñó el ojo.','Vine por el botín y me quedé por ustedes.','Qué guapa traes la armadura.','No es obsesión, es coleccionismo con cariño.','Le puse nombre a mi cañón de mano.','Ese shader y yo tenemos historia.','Suspiro cada vez que brilla un engrama.','Mi tipo ideal: que caiga con buena tirada.','Bailamos en lo que carga, ¿no?','Te ves bien hasta en la pantalla de carga.','Fui por una y salí con siete. Así es el amor.','Guardo capturas de todos. Es bonito, no raro.','Si te sonríe el vendedor, revisa tu lumen.','Mi corazón recarga solo.'],
+ envidia:['¿Y a ti por qué sí te salió?','Bonita tirada. No me importa. ¿Cuál es?','Yo solo estoy viendo.','A mí me salió el casco. Otra vez. El mismo.','Qué casualidad, justo la que yo quería.','No parpadeo, no vaya a caer algo bueno.','Felicidades. Lo digo con un solo ojo.','¿Esa capa es nueva? Pregunto por preguntar.','Tengo la misma, pero triste.','Vi tu inventario. Bueno, lo miré. Fijamente.','Tu suerte y la mía no se hablan.','Te ayudo a farmearla si me toca a mí primero.','Yo también la tendría si me hubiera salido.','Todo lo veo. Y todo lo quiero.'],
+ avaricia:['La bóveda está llena y no pienso borrar nada.','Una más y ya. Eso dije hace tres horas.','¿Compartir? Te comparto mi opinión.','Lo guardo por si lo mejoran. Desde hace años.','No es desorden, son inversiones.','Ese material se ve solito. Ven con papá.','Pagué de más, pero con descuento.','¿Desmantelar? Qué palabra tan fea.','Tengo doce iguales. Esta es la buena. Creo.','Dos monedas en los ojos y ni así veo mis gastos.','El cofre se abre rápido, no vaya a arrepentirse.','Ahorro lumen para gastarlo todo el martes.','Mi balanza dice que me falta uno más.','Regalo consejos. Lo demás se renta.'],
+ gula:['¿Dijiste jefe? Yo escuché botana.','Una mazmorra más y cenamos.','Me comí la munición pesada. Perdón.','Cada Orbe sabe distinto. Los morados, a uva.','Yo aúllo cuando está listo el horno.','Traje tacos para todos. Traía.','El botín se disfruta mejor con salsa.','¿Pausa? Ya vengo, voy por algo. Y por más.','No tengo hambre. Tengo entusiasmo.','Mordí un engrama. No lo recomiendo.','Si cae del cielo, se come. Regla del lobo.','El jefe tiene tres fases: entrada, plato fuerte y postre.','Yo cuido la retaguardia. Y el refri.','¿Quién dejó este cofre sin probar?'],
+ pereza:['¿Raid? Mañana, ¿no?','Los estoy apoyando moralmente.','Si me muero, déjenme tantito.','Ya voy. Lo dije ayer, pero ya voy.','Mi Súper está cargada desde octubre.','Caminen ustedes, yo aparezco allá.','No estoy ausente. Medito con el control.','Me avisan cuando salga el cofre.','Cinco minutitos más. Por fase.','Mi posición favorita es el checkpoint.','Hago lo mínimo, pero con mucho cariño.','El piso de esta sala está cómodo, por si preguntan.','Leí la guía. El título, al menos.','Soñé que ganábamos. Ya cumplí.'],
+ vharok:['Siete pecados, cero presión.','Si te mueres, te revivo. Es lo mío.','El botín va y viene. El clan se queda.','Las siete luces me obedecen. Pereza, a veces.','Aprende la mecánica a tu ritmo. Yo tengo siglos.','Nadie nace sabiendo. Algunos ni muriendo.','Este báculo alumbra a quien se pierde.','Trae a un amigo. Los nuevos también tienen alma.','Perder con risa cuenta como avance.','No juzgo tu build. La observo en silencio.','Mis plumas son de acero. Mi paciencia, también.','Preséntate en Discord. Quiero saber a quién revivo.','Descansa, Guardián. La oscuridad sabe esperar.','Cargo un alma en la mano. Está a dieta de Orbes.']};
+/* Comentarios según el momento */
+function moment(k){const now=Date.now(),o=ORDER[slot(now)],x=ORDER[(slot(now)+1)%7],h=+new Intl.DateTimeFormat('en-US',{hour:'numeric',hourCycle:'h23',timeZone:'America/Mexico_City'}).format(now),left=nextReset(new Date())-now,n=Object.values(done).filter(Boolean).length,
+  R=[...document.querySelectorAll('[data-k=raid] .es')].map(e=>e.textContent),M=[...document.querySelectorAll('[data-k=dung] .es')].map(e=>e.textContent),raid=R[Math.random()*R.length|0],maz=M[Math.random()*M.length|0],L=[];
+  const add=(c,m)=>{if(c&&m[k])L.push(m[k])};
+  add(1,{soberbia:`Hoy ${o.es} tiene suerte: voy yo.`,ira:`¡A ${o.es}, antes de que cambie la hora!`,lujuria:`${o.es} se ve preciosa con esta luz.`,envidia:`Todos en ${o.es} y nadie me avisó.`,avaricia:`${o.es} suelta mejor botín ahorita. Muévanse.`,gula:`Me dicen que en ${o.es} hay bufet de enemigos.`,pereza:`¿${o.es}? Mejor espero a que sea ${x.es}.`,vharok:`La luz señala ${o.es}. Después, ${x.es}.`});
+  add(raid,{soberbia:`${raid} otra vez. Pobres jefes.`,ira:`En ${raid} me deben una.`,envidia:`Seguro en ${raid} te cae a la primera.`,avaricia:`${raid} está destacada. Traigan espacio en la bóveda.`,pereza:`${raid} dura mucho. ¿No hay versión corta?`,vharok:`${raid} aguarda. Junten a seis y no teman.`});
+  add(maz,{lujuria:`¿Tú, yo y otro más en ${maz}?`,gula:`${maz} es para tres. Yo cuento por dos.`,avaricia:`${maz}: tres jugadores, más botín para mí.`,vharok:`Para ${maz} bastan tres almas valientes.`});
+  add(left<864e5,{soberbia:'Falta poco para el reinicio. Prepárense para verme brillar.',ira:'¡Se acaba la semana y nos falta todo!',avaricia:'Últimas horas para cobrar lo de esta semana.',pereza:'¿Ya casi se reinicia? Entonces mejor empiezo mañana.',vharok:'El ciclo termina pronto. Cierren sus pendientes.',envidia:'Se reinicia y no me salió nada. Nada.',gula:'Última comida antes del reinicio.',lujuria:'Una última vuelta antes del reinicio, por los recuerdos.'});
+  add(h<6,{pereza:'A esta hora hasta yo estoy despierto. Preocúpate.',vharok:'Es hora de nigromantes. ¿Tú qué haces despierto?',gula:'Botana de madrugada. Mi favorita.',ira:'Son las tantas y seguimos en el mismo jefe.'});
+  add(n===6,{soberbia:'Semana completa. De nada.',vharok:'Seis de seis. Las siete luces te saludan.',avaricia:'Lo hiciste todo. ¿Y mi parte?',pereza:'¿Todo? Me cansé de solo verlo.'});
+  add(n>0&&n<6,{envidia:`Ya llevas ${n} de 6. No es que las cuente.`,ira:`¡Llevas ${n} de 6! ¡No aflojes!`,vharok:`${n} de 6. Vas por buen camino.`});
+  return L}
+const bag={},lastSay={};
+function phrase(k){const m=moment(k);let t;if(m.length&&Math.random()<.35)t=m[Math.random()*m.length|0];
+  if(!t||t===lastSay[k]){if(!bag[k]?.length)bag[k]=[...SAY[k]].sort(()=>Math.random()-.5);t=bag[k].pop()}
+  return lastSay[k]=t}
+
+const jump=v=>{if(!v||calmNow())return;v.animate([{transform:'none'},{transform:'translateY(6px) scale(1.08,.9)',offset:.15},{transform:'translateY(-34px) rotate(-8deg)',offset:.4},{transform:'translateY(0) scale(1.06,.93)',offset:.62},{transform:'translateY(-14px) rotate(7deg)',offset:.8},{transform:'none'}],{duration:950,easing:'ease-out'})};
+document.addEventListener('click',e=>{const b=e.target.closest('.talk'),q=$('say');if(!b){q.classList.remove('on');return}
+  const k=b.dataset.s;q.textContent=phrase(k);jump(b.querySelector('svg'));
+  const x=b.getBoundingClientRect(),w=q.offsetWidth,W0=document.documentElement.clientWidth,m=x.left+x.width/2,l=Math.max(12,Math.min(W0-w-12,m-w/2));
+  q.style.left=l+'px';q.style.top=(x.top+scrollY-q.offsetHeight-12)+'px';q.style.setProperty('--tip',(m-l)+'px');q.classList.add('on');clearTimeout(q.t);q.t=setTimeout(()=>q.classList.remove('on'),4800)});
+function parade(t){const d=$('parade');d.querySelector('p').textContent=t;d.querySelector('div').innerHTML=[...SINS.slice(0,4),'vharok',...SINS.slice(4)].map(k=>k==='vharok'?petV():pet(k)).join('');d.classList.add('on');clearTimeout(d.t);d.t=setTimeout(()=>d.classList.remove('on'),6500)}
+
+/* ---------- Escena: Vharok, nigromante (personaje original del clan) ---------- */
+const CX=1080, CY=372, R=316, LAMPS=SINS.map((k,i)=>{const a=(-180+30*i)*Math.PI/180;return{k,x:CX+R*Math.cos(a),y:CY+R*Math.sin(a)}});
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+function wall(x0,x1,top,fill,edge){ // pared de roca con vetas verticales
+  let d=`M${x0} 2600`,x=x0,v='';const s=Math.sign(x1-x0);
+  while((x1-x)*s>0){const t=Math.abs((x-x0)/(x1-x0)),y=top(t)+(rnd()-.5)*70,w=18+rnd()*46;
+    d+=`L${x} ${y}L${x+s*w} ${y+rnd()*34}`;
+    if(rnd()>.35){const l=140+rnd()*380,q=6+rnd()*13;v+=`M${x} ${y+8}l${q} 12l${-q*.3} ${l}l${-q*.7} ${-l*.55}z`}
+    x+=s*w}
+  return `<path d="${d}L${x1} 2600z" fill="${fill}"/><path d="${v}" fill="${edge}"/>`}
+const brush=(d,c,w,o)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" opacity="${o}"/>`;
+let strokes='';
+for(let i=0;i<26;i++){const y=40+i*27+rnd()*20,l=380+rnd()*620;
+  strokes+=brush(`M${CX-120-rnd()*150} ${y}q${-l*.5} ${-70-rnd()*50} ${-l*1.3} ${70+rnd()*60}`,['#8a6428','#b98a3c','#5e431f','#d9aa58'][i%4],5+rnd()*30,.1+rnd()*.2);
+  strokes+=brush(`M${CX+120+rnd()*150} ${y}q${l*.5} ${-70-rnd()*50} ${l*1.3} ${70+rnd()*60}`,['#4b2c86','#6f46b5','#33205e','#9068d8'][i%4],5+rnd()*30,.12+rnd()*.24)}
+/* Arco en ruinas con siete piedras clave: sustituye a la luna */
+const ARCH=`M${CX-R} 900V${CY}A${R} ${R} 0 0 1 ${CX+R} ${CY}V900`;
+let banks='';for(let i=0;i<15;i++){const y=250+i*46+rnd()*20,x=CX-250+rnd()*200,l=140+rnd()*260;banks+=brush(`M${x} ${y}q${l*.5} ${-22-rnd()*24} ${l} 0`,['var(--s4)','var(--s2)','var(--s1)','var(--s3)'][i%4],10+rnd()*24,.16+rnd()*.24)}
+$('sky').innerHTML=`<defs><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0817"/><stop offset=".6" stop-color="#2a1a40"/><stop offset="1" stop-color="#120b1d"/></linearGradient>
+<radialGradient id="gh"><stop class="s3" offset=".35" stop-opacity=".5"/><stop class="s2" offset="1" stop-opacity="0"/></radialGradient>
+<linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop class="s1" offset="0"/><stop class="s2" offset=".4"/><stop class="s3" offset=".75"/><stop class="s4" offset="1"/></linearGradient>
+<clipPath id="ca"><path d="${ARCH}z"/></clipPath></defs>
+<rect x="-1400" y="-600" width="5000" height="1700" fill="url(#gs)"/>${strokes}
+<circle cx="${CX}" cy="${CY+60}" r="600" fill="url(#gh)"/><path d="${ARCH}z" fill="url(#gf)"/><g clip-path="url(#ca)">${banks}</g>
+<g fill="none"><path d="${ARCH}" stroke="#120b1d" stroke-width="86"/><path d="${ARCH}" stroke="#43344f" stroke-width="72"/><path d="${ARCH}" stroke="#120b1d" stroke-width="72" stroke-dasharray="4 51"/>
+<path d="M${CX-R+31} 900V${CY}A${R-31} ${R-31} 0 0 1 ${CX+R-31} ${CY}V900" stroke="var(--s3)" stroke-width="5" opacity=".85"/><path d="M${CX-R-33} 900V${CY}A${R+33} ${R+33} 0 0 1 ${CX+R+33} ${CY}V900" stroke="#6d5a7c" stroke-width="4"/></g>
+${LAMPS.map(l=>`<g transform="translate(${l.x.toFixed(1)} ${l.y.toFixed(1)})"><path d="M0-46L32-16V18L0 48L-32 18V-16z" fill="#120b1d" stroke="#d8a45a" stroke-width="4"/><g transform="translate(-20 -20) scale(1.67)" style="color:${HEX[l.k]}">${ICON[l.k]}</g></g>`).join('')}`;
+
+const both=s=>`<g>${s}</g><g transform="scale(-1 1)">${s}</g>`, INK='#0a0a16', SIL='#c3cbe2';
+/* Manto de plumas de acero: hojas en tres filas sobre cada hombro */
+let feathers='';for(let r=3;r>=0;r--)for(let j=0;j<6;j++){const t=j/5,x=96+t*226-r*4,y=478+t*t*92+r*36+t*r*8,a=-6-t*34;
+  feathers+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(1)})"><path d="M-25-8C-27 28-18 58 0 84C18 58 27 28 25-8z" fill="url(#gp)" stroke="${INK}" stroke-width="5"/><path d="M0-4V66" stroke="${SIL}" stroke-width="2.500" opacity=".55"/><path d="M-20 26C-15 50-9 64 0 77C9 64 15 50 20 26" fill="none" stroke="${SIL}" stroke-width="3" opacity=".8"/></g>`}
+const claw=(x,y,cx,cy,ex,ey,w)=>`<path d="M${x} ${y}Q${cx} ${cy} ${ex} ${ey}" stroke="${INK}" stroke-width="${w+7}"/><path d="M${x} ${y}Q${cx} ${cy} ${ex} ${ey}" stroke="#6d779c" stroke-width="${w}"/><path d="M${x-2} ${y}Q${cx-3} ${cy} ${ex-2} ${ey}" stroke="${SIL}" stroke-width="${w*.25}"/>`;
+$('fig').innerHTML=`<defs>
+<linearGradient id="gp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#66709a"/><stop offset=".45" stop-color="#333a62"/><stop offset="1" stop-color="#14152b"/></linearGradient>
+<linearGradient id="gh2" x1="0" y1="0" x2="1" y2=".4"><stop offset="0" stop-color="#b7c0da"/><stop offset=".45" stop-color="#626c94"/><stop offset="1" stop-color="#20233f"/></linearGradient>
+<linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3160"/><stop offset=".5" stop-color="#1c1733"/><stop offset="1" stop-color="#0b0916"/></linearGradient>
+<linearGradient id="gv" x1="0" y1="0" x2="0" y2="1"><stop class="cape" offset="0"/><stop offset="1" stop-color="#0d0814"/></linearGradient></defs>
+<g transform="translate(${CX} 0)"><g class="breathe">
+ <g class="mane" fill="none" stroke-linecap="round" stroke="var(--s4)"><path d="M-96 250C-190 210-170 130-246 118" stroke-width="16" opacity=".2"/><path d="M-120 330C-226 316-206 230-290 236" stroke-width="10" opacity=".32"/><path d="M96 240C176 196 150 118 214 92" stroke-width="13" opacity=".22"/><path d="M-60 180C-110 130-90 80-140 60" stroke-width="7" opacity=".35"/></g>
+ <path d="M-120 452C-320 470-402 640-462 1080H462C402 640 320 470 120 452z" fill="url(#gv)"/>
+ <path d="M-120 452C-320 470-402 640-462 1080M120 452C320 470 402 640 462 1080" fill="none" stroke="var(--s3)" stroke-width="5" opacity=".7"/>
+ <path d="M-150 470C-190 640-230 860-250 1080H250C230 860 190 640 150 470z" fill="url(#gr)" stroke="${INK}" stroke-width="6"/>
+ <g fill="none" stroke="#07060f" stroke-width="9" opacity=".7">${both('<path d="M26 800C34 900 40 980 44 1080M78 800C100 900 116 980 126 1080M128 790C160 890 180 980 190 1080"/>')}</g>
+ ${both([0,1,2,3].map(i=>`<path d="M6 ${566+i*46}C50 ${556+i*46} 96 ${566+i*48} ${134-i*7} ${606+i*46}C98 ${586+i*48} 52 ${582+i*46} 6 ${592+i*46}z" fill="url(#gh2)" stroke="${INK}" stroke-width="4"/>`).join(''))}
+ <path d="M-9 540H9L6 760L0 782L-6 760z" fill="${SIL}" stroke="${INK}" stroke-width="4"/>
+ <path d="M-176 762Q0 812 176 762V796Q0 846-176 796z" fill="url(#gp)" stroke="${INK}" stroke-width="5"/><path d="M0 776L26 806L0 838L-26 806z" fill="${SIL}" stroke="${INK}" stroke-width="5"/><path class="soul" d="M0 790L14 806L0 823L-14 806z"/>
+ ${both(feathers)}
+ <path d="M-168 520C-110 584 110 584 168 520" fill="none" stroke="${SIL}" stroke-width="5"/>
+ ${SINS.map((k,i)=>{const x=(i-3)*44,y=566-Math.abs(i-3)**2*3.700;return `<path d="M${x-8} ${y-6}h16v5l5 7v17q-13 9-26 0V${y+6}l5-7z" fill="${HEX[k]}" stroke="${INK}" stroke-width="4"/>`}).join('')}
+ <path d="M-14 108C78 96 158 188 164 300C168 392 190 452 254 508C160 520 96 556 0 560C-96 556-160 520-254 508C-190 452-168 392-164 300C-160 190-100 118-14 108z" fill="url(#gr)" stroke="${INK}" stroke-width="6"/>
+ <path d="M-14 108C-100 118-160 190-164 300C-168 392-190 452-254 508" fill="none" stroke="${SIL}" stroke-width="4" opacity=".6"/><path d="M-14 108C78 96 158 188 164 300C168 392 190 452 254 508" fill="none" stroke="var(--s3)" stroke-width="4" opacity=".75"/>
+ <g fill="none" stroke="#574c86" stroke-width="4" opacity=".7"><path d="M-30 122C-104 160-140 230-142 320M20 118C100 150 142 230 144 320M-146 360C-150 420-170 460-206 496M146 360C150 420 170 460 206 496"/></g>
+ <path d="M0 150C84 150 128 220 130 306C132 400 96 486 0 526C-96 486-132 400-130 306C-128 220-84 150 0 150z" fill="#05050c" stroke="${SIL}" stroke-width="5"/>
+ <path d="M0 172C66 172 100 216 104 282L108 350C106 394 88 428 58 462L22 484H-22L-58 462C-88 428-106 394-108 350L-104 282C-100 216-66 172 0 172z" fill="url(#gh2)" stroke="${INK}" stroke-width="6"/>
+ <path d="M0 172C66 172 100 216 104 282L108 350C106 394 88 428 58 462L22 484H0L16 372z" fill="#0b0c1c" opacity=".42"/>
+ <path d="M-90 250C-58 214 58 214 90 250" fill="none" stroke="#2a2e50" stroke-width="6"/>
+ <path d="M-98 300C-62 306-34 316-15 336L-20 366C-50 366-82 356-98 332z" fill="#04040a"/><path d="M98 300C62 306 34 316 15 336L20 366C50 366 82 356 98 332z" fill="#04040a"/>
+ <g class="lid"><path d="M-76 338Q-54 347-32 351M76 338Q54 347 32 351" fill="none" stroke="var(--s2)" stroke-width="4" stroke-linecap="round"/></g>
+ <g class="open"><g class="iris" id="iris"><path d="M-84 322Q-52 326-28 346Q-58 355-84 322zM84 322Q52 326 28 346Q58 355 84 322z" class="soul"/><circle cx="-50" cy="339" r="5.500" fill="#fff"/><circle cx="50" cy="339" r="5.500" fill="#fff"/></g></g>
+ <path d="M-104 290C-62 294-30 304-8 326L0 316L8 326C30 304 62 294 104 290" fill="none" stroke="${SIL}" stroke-width="8" stroke-linejoin="round"/>
+ <path d="M0 250L10 300L0 346L-10 300z" fill="${SIL}" stroke="${INK}" stroke-width="4"/><path d="M0 196L20 224L0 254L-20 224z" fill="${SIL}" stroke="${INK}" stroke-width="4"/><path class="soul" d="M0 207L12 224L0 243L-12 224z"/>
+ ${SINS.map((k,i)=>{const x=(i-3)*20,h=74-Math.abs(i-3)*11;return `<rect x="${x-6.500}" y="${382-Math.abs(i-3)*3}" width="13" height="${h}" rx="6" fill="#04040a"/><rect x="${x-3}" y="${386-Math.abs(i-3)*3}" width="6" height="${h-8}" rx="3" fill="${HEX[k]}"/>`}).join('')}
+ <g><path d="M-170 640C-240 620-300 650-322 720C-338 800-300 870-236 872C-190 870-168 820-176 772z" fill="url(#gr)" stroke="${INK}" stroke-width="6"/><path d="M-322 720C-338 800-300 870-236 872C-190 870-168 820-176 772" fill="none" stroke="${SIL}" stroke-width="4"/>
+  <path d="M-268 846L-260 752H-196L-190 846C-212 860-246 860-268 846z" fill="url(#gp)" stroke="${INK}" stroke-width="5"/><path d="M-264 790H-193M-266 818H-191" stroke="${SIL}" stroke-width="4"/>
+  <g fill="none" stroke-linecap="round">${claw(-256,742,-286,712,-276,672,17)}${claw(-240,734,-258,694,-246,654,17)}${claw(-218,734,-210,694,-214,656,17)}${claw(-202,742,-178,716,-180,680,17)}</g>
+  <path d="M-268 736C-248 722-208 722-188 736C-190 766-206 778-228 778C-250 778-266 766-268 736z" fill="#6d779c" stroke="${INK}" stroke-width="5"/></g>
+ <g id="sword"><path d="M197 392H213L217 1200H193z" fill="#2b2542" stroke="${INK}" stroke-width="5"/><path d="M201 400V1200" stroke="#6b5fa0" stroke-width="3"/>
+  <path d="M205 276C150 284 138 356 172 392C184 404 226 404 238 392C272 356 260 284 205 276C236 300 242 346 222 368C214 376 196 376 188 368C168 346 174 300 205 276z" fill="${SIL}" stroke="${INK}" stroke-width="5"/>
+  <path class="soul" d="M205 296C222 322 224 340 216 354C210 362 200 362 194 354C186 340 190 322 205 296z"/><path d="M184 400H226L220 430H190zM190 900H220V914H190z" fill="${SIL}" stroke="${INK}" stroke-width="4"/>
+  <path d="M168 640C236 616 312 650 330 724C344 800 306 868 250 872C222 866 214 800 222 752z" fill="url(#gr)" stroke="${INK}" stroke-width="6"/><path d="M330 724C344 800 306 868 250 872C222 866 214 800 222 752" fill="none" stroke="${SIL}" stroke-width="4"/>
+  <path d="M262 706L300 742L276 800L226 762z" fill="url(#gp)" stroke="${INK}" stroke-width="5"/><path d="M250 724L286 770" stroke="${SIL}" stroke-width="4"/>
+  <path d="M176 694Q206 680 240 692L250 742Q222 762 184 752z" fill="#3a4168" stroke="${INK}" stroke-width="5"/>${[0,1,2,3].map(i=>`<rect x="172" y="${688+i*16}" width="52" height="15" rx="7" fill="#7a85ac" stroke="${INK}" stroke-width="3.500"/>`).join('')}</g>
+</g></g>`;
+
+const far=t=>470+t*330, near=t=>250+Math.pow(t,1.6)*560;
+$('land').innerHTML=`<defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2856"/><stop offset=".12" stop-color="#1b1129"/><stop offset="1" stop-color="#0a0710"/></linearGradient></defs>
+<g>${wall(-1400,690,far,'#271a3b','#4d3a63')}${wall(3500,1470,far,'#221539','#5b4390')}</g>
+<rect x="-1400" y="884" width="5000" height="2000" fill="url(#gl)"/>
+<g stroke="var(--s3)" stroke-linecap="round">${Array.from({length:46},(_,i)=>{const y=892+i*i*.19+rnd()*8,w=(150-i*1.500)*(.3+rnd()*.7),x=CX+(rnd()-.5)*250;return `<path d="M${x-w} ${y}h${w*2}" stroke-width="${1.500+i*.09}" opacity="${(.34*(1-i/50)).toFixed(2)}"/>`}).join('')}</g>
+<g>${wall(-1400,560,near,'#0d0915','#241934')}${wall(3500,1610,near,'#0c0814','#2b1c45')}</g>`;
+
+/* Encuadre: la figura queda a la derecha en pantallas anchas y arriba en las angostas */
+const layers=['sky','fig','land'].map($), fx=$('fx'), g=fx.getContext('2d');
+let W,H,V,K,D;
+function frame(){
+  W=innerWidth;H=innerHeight;D=Math.min(devicePixelRatio||1,W<900||lite?1.25:1.75);
+  const ar=W/H;
+  if(W<900){const w=Math.min(2200,Math.max(790,914*W/(.56*H)));V={x:CX-w/2,y:-30,w,h:w/ar};document.body.style.setProperty('--hz',Math.round(905*W/w)+'px')}
+  else{const h=1010,w=h*ar;V={x:CX-w*.7,y:-6,w,h}}
+  layers.forEach(s=>{s.setAttribute('viewBox',`${V.x} ${V.y} ${V.w} ${V.h}`);s.setAttribute('preserveAspectRatio','none')});
+  fx.width=W*D;fx.height=H*D;K=W/V.w;draw(0,true)}
+
+/* Luces y brasas en canvas: sprites ya pintados, sin filtros */
+const glow={};for(const k of [...SINS,'moon']){const c=document.createElement('canvas');c.width=c.height=128;const q=c.getContext('2d'),r=q.createRadialGradient(64,64,0,64,64,64),h=HEX[k]||'#efe3cb';r.addColorStop(0,h);r.addColorStop(.25,h+'99');r.addColorStop(1,h+'00');q.fillStyle=r;q.fillRect(0,0,128,128);glow[k]=c}
+const spot=(k,x,y,r,a)=>{g.globalAlpha=a;g.drawImage(glow[k],x-r,y-r,r*2,r*2)};
+const EMB=Array.from({length:46},()=>({a:Math.random()*6.3,l:Math.random(),s:.05+Math.random()*.09,x:(Math.random()-.5)*90,r:1.5+Math.random()*3.5,k:SINS[Math.random()*7|0]}));
+const DUST=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:.6+Math.random()*1.6,a:Math.random()*6.3}));
+let active='soberbia', still=matchMedia('(prefers-reduced-motion:reduce)').matches, last=0, T=0;
+/* Modo ligero: con ahorro de datos, red lenta o un equipo que no alcanza a dibujar fluido */
+const net=navigator.connection||{};let lite=!!net.saveData||/2g|3g/.test(net.effectiveType||'')||(navigator.deviceMemory||8)<=2;
+let paused=store.get('ss-calma')==='1'||(store.get('ss-calma')===null&&(!!net.saveData||/2g/.test(net.effectiveType||'')));
+function draw(t,force){
+  const dt=Math.min(.06,(t-last)/1000||0);
+  if(!force&&t-last<(scrollY>H?90:lite?62:30))return; last=t; T+=dt;
+  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,fx.width,fx.height);
+  g.setTransform(D*K,0,0,D*K,-V.x*D*K,-V.y*D*K);g.globalCompositeOperation='lighter';
+  const lift=Math.sin(T*.7-1.57)*3.5-3.5;
+  for(const d of lite?DUST.slice(0,22):DUST)spot('moon',V.x+d.x*V.w,V.y+d.y*Math.min(V.h,800),d.r*3,.22+.2*Math.sin(T*1.3+d.a));
+  const cer=T-cerAt, inC=cer>=0&&cer<9; up+=(((inC&&cer>3.4&&cer<7.6)||lift2?1:0)-up)*Math.min(1,dt*4);
+  LAMPS.forEach((l,i)=>{const lit=inC&&cer>i*.45, on=inC?lit:l.k===active;spot(l.k,l.x,l.y,on?105+8*Math.sin(T*3):50,on?.85:.3+.08*Math.sin(T*2+i*1.7))});
+  const fy=334+lift-46*up, py=622+lift+Math.sin(T*1.8)*6, f=Math.sin(T*7)*5+Math.sin(T*11.300)*3;
+  spot(active,CX+205,fy,92+f+150*up,.8);spot('moon',CX+205,fy,24+f*.4,.9);
+  spot(active,CX-229,py,96+f,.85);spot('moon',CX-229,py,28+f*.5,.95);for(let i=0;i<3;i++){const q=T*1.6+i*2.1;spot('moon',CX-229+Math.cos(q)*40,py+Math.sin(q)*13,7,.8)}
+  bolt(dt);
+  g.globalAlpha=.13+.03*Math.sin(T*1.7);g.fillStyle=HEX[active];g.beginPath();g.moveTo(CX-24,884);g.lineTo(CX+24,884);g.lineTo(CX+74,1180);g.lineTo(CX-74,1180);g.fill();
+  for(let i=0;i<16;i++){const y=900+i*i*1.250,w=26+i*6+16*Math.sin(T*1.6+i*1.9);g.globalAlpha=.34-.014*i;g.fillRect(CX-w,y,w*2,2+i*.18)}
+  if(burst>0)burst-=dt;
+  for(const e of EMB.slice(0,lite?14:46)){e.l+=e.s*dt*(burst>0?7:1);if(e.l>1){e.l=0;e.k=Math.random()<.6?active:SINS[Math.random()*7|0]}
+    const u=e.l;spot(e.k,CX+e.x*7+Math.sign(e.x)*(120+u*110)+Math.sin(T+e.a)*24*u,890-u*860,e.r*(3.2-u),Math.sin(u*3.14)*.95)}
+  g.globalAlpha=1}
+/* Relámpago suave a los lados, sin destello de pantalla completa */
+let cerAt=-99,up=0,lift2=0;
+function ceremony(){if(calmNow())return;cerAt=T;const f=$('sword');setTimeout(()=>f.style.transform='translateY(-46px)',3400);setTimeout(()=>f.style.transform='',7600);wake()}
+let B=null,bw=4;
+function bolt(dt){
+  if(!B){bw-=dt;if(bw>0)return;const s=Math.random()<.5?-1:1;let x=CX+s*Math.min(V.w*.42,430+Math.random()*260),y=Math.max(-40,V.y);const pts=[[x,y]];while(y<520){x+=(Math.random()-.5)*74;y+=26+Math.random()*40;pts.push([x,y])}B={pts,l:1};bw=7+Math.random()*8}
+  B.l-=dt*1.5;if(B.l<=0){B=null;return}
+  g.lineJoin='round';for(const [w,c,a] of [[12,HEX.lujuria,.16],[3,'#f3e8ff',.75]]){g.globalAlpha=a*B.l;g.strokeStyle=c;g.lineWidth=w;g.beginPath();B.pts.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke()}
+  g.globalAlpha=1}
+const calmNow=()=>still||paused;
+let lt=0,slow=0;
+function loop(t){if(lt&&!lite&&!document.hidden&&t>3000){slow=slow*.95+(t-lt>45?.05:0);if(slow>.5)lite=true}lt=t;if(!calmNow()&&!document.hidden)draw(t);requestAnimationFrame(loop)}
+function setCalm(){document.body.classList.toggle('quiet',paused);const b=$('calm');b.textContent=paused?'Activar animación':'Pausar animación';b.setAttribute('aria-pressed',paused);if(paused)$('fig').classList.add('awake')}
+$('calm').onclick=()=>{paused=!paused;store.set('ss-calma',paused?'1':'0');setCalm()};
+setCalm();if(still){$('calm').hidden=true;$('fig').classList.add('awake')}
+
+/* Abre los ojos y mira hacia el puntero */
+const wake=()=>{const f=$('fig').classList;f.add('awake');clearTimeout(wake.t);wake.t=setTimeout(()=>{if(!calmNow())f.remove('awake')},6500)};
+setTimeout(wake,900);setInterval(()=>{if(!calmNow())wake()},14000);
+let seen=-9e9;
+function look(px,py){if(calmNow()||scrollY>H)return;const x=(CX-V.x)*K,y=(339-V.y)*K,dx=px-x,dy=py-y,m=Math.hypot(dx,dy)||1,q=Math.min(1,m/160);$('iris').style.transform=`translate(${dx/m*6*q}px,${dy/m*3*q}px)`;seen=performance.now();wake()}
+addEventListener('pointermove',e=>look(e.clientX,e.clientY),{passive:true});
+addEventListener('touchmove',e=>look(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+/* Sin mouse ni dedo encima, mira solo a los lados */
+setInterval(()=>{if(calmNow()||performance.now()-seen<4000)return;$('iris').style.transform=`translate(${(Math.random()-.5)*11}px,${(Math.random()-.5)*4}px)`},3200);
+/* Al tocarlo levanta el báculo, suelta almas y habla */
+let burst=0;
+document.querySelector('header.top').addEventListener('click',e=>{if(e.target.closest('a,button'))return;const x=e.clientX/K+V.x-CX,y=e.clientY/K+V.y;if(Math.abs(x)>330||y<60||y>890)return;
+  look(e.clientX,e.clientY);if(!calmNow()){burst=2.6;$('sword').style.transform='translateY(-46px)';lift2=1;setTimeout(()=>{lift2=0;$('sword').style.transform=''},1900)}
+  const q=$('say');q.textContent=phrase('vharok');const m=(CX-V.x)*K,w=q.offsetWidth,W0=document.documentElement.clientWidth,l=Math.max(12,Math.min(W0-w-12,m-w/2));
+  q.style.left=l+'px';q.style.top=Math.max(8,(500-V.y)*K+scrollY)+'px';q.style.setProperty('--tip',(m-l)+'px');q.classList.add('on');clearTimeout(q.t);q.t=setTimeout(()=>q.classList.remove('on'),4800);e.stopPropagation()});
+const veil=()=>{$('veil').style.opacity=Math.min(.68,Math.max(0,(scrollY-H*.12)/(H*.7))*.68)};
+addEventListener('scroll',veil,{passive:true});addEventListener('resize',frame);
+
+/* ---------- Reinicio: martes 17:00 UTC = 11:00 am, hora del centro de México ---------- */
+const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+function nextReset(now){const d=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate(),17));d.setUTCDate(d.getUTCDate()+(2-d.getUTCDay()+7)%7);if(d<=now)d.setUTCDate(d.getUTCDate()+7);return d}
+let lastN=0;
+function tickReset(){const now=new Date(),n=nextReset(now),s=n-now;if(lastN&&+n!==lastN){ceremony();parade('¡Reinicio! Empieza una semana nueva')}lastN=+n;
+  const nd=Math.floor(s/864e5);$('cd-d').textContent=nd;$('cd-d').nextElementSibling.textContent=nd===1?'día':'días';$('cd-h').textContent=p2(Math.floor(s%864e5/36e5));$('cd-m').textContent=p2(Math.floor(s%36e5/6e4));
+  $('next-label').textContent=`martes ${n.getUTCDate()} de ${MES[n.getUTCMonth()]}, 11:00 am (hora del centro de México)`;
+  const u=$('upd').textContent.trim().toLowerCase().split(/\s+/),mi=MES.findIndex(m=>m.startsWith((u[1]||'?').slice(0,3)));
+  if(mi>=0)$('late').classList.toggle('show',Date.UTC(+u[2],mi,+u[0]+1)<=n-7*864e5)}
+
+/* ---------- Distorsiones: siete destinos, ciclo de 7 horas ----------
+   ANCLA: a las 05:00 UTC del 5 nov 2026 estaba distorsionada la Ciudad Soñada (dos rastreadores de la comunidad). */
+const ORDER=[
+ {es:'Europa',en:'Europa',armor:'Crystocrene',k:'envidia'},{es:'Nessus',en:'Nessus',armor:'Exodus Down',k:'pereza'},
+ {es:'Cosmódromo',en:'Cosmodrome',armor:'Seventh Seraph',k:'soberbia'},{es:'Zona Muerta Europea',en:'EDZ (European Dead Zone)',armor:'Wildwood',k:'gula'},
+ {es:'Ciudad Soñada',en:'Dreaming City',armor:'Reverie Dawn',k:'lujuria'},{es:'Mundo Trono de Savathûn',en:"Savathûn's Throne World",armor:'Veritas',k:'ira'},
+ {es:'Luna',en:'Moon',armor:'Dreambane',k:'avaricia'}];
+const ANCHOR=Date.UTC(2026,10,5,5),AI=4,HR=36e5,slot=t=>((AI+Math.floor((t-ANCHOR)/HR))%7+7)%7;
+const fh=new Intl.DateTimeFormat('es-MX',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:'America/Mexico_City'}),hh=t=>fh.format(new Date(t)).replace(/\s/g,' ').replace('a. m.','am').replace('p. m.','pm').replace('a.m.','am').replace('p.m.','pm');
+const SKY={soberbia:['#3d2c4e','#8a6a4a','#e0b878','#fff0cc','#4a3566'],ira:['#3f1024','#a3243a','#ff6a4d','#ffd09a','#7a1830'],lujuria:['#2a1550','#6d3bb0','#c78af0','#ffd9f4','#55298f'],envidia:['#0e2f45','#1c7186','#5fd0d0','#dcfff2','#175a68'],avaricia:['#151f52','#2f58a8','#7db1ff','#e6f0ff','#244a8c'],gula:['#12382f','#2f7a4a','#9bd67c','#f3ffc9','#235c3a'],pereza:['#54214d','#c04a3e','#ffab5e','#ffe3a6','#6d2140']};
+function paintSky(k){['--s1','--s2','--s3','--s4','--cape'].forEach((v,i)=>$('scene').style.setProperty(v,SKY[k][i]))}
+let shown=-1,fav=store.get('ss-destino');
+function favLine(now,h0){const i=ORDER.findIndex(o=>o.en===fav),b=$('fav');b.hidden=i<0;if(i<0)return;
+  const n=(i-slot(now)+7)%7,t=h0+n*HR,m=Math.max(1,Math.round((t-now)/6e4));
+  b.textContent=n?`Tu destino, ${ORDER[i].es}: a las ${hh(t)}, en ${m>=60?Math.floor(m/60)+' h ':''}${m%60} min.`:`Tu destino, ${ORDER[i].es}, está distorsionado ahora mismo.`}
+function rows(h0){$('hours').innerHTML=ORDER.map((_,n)=>{const o=ORDER[slot(h0+n*HR)];return `<button type="button" class="hr${n?'':' cur'}" style="--c:${HEX[o.k]}" data-d="${o.en}" aria-pressed="${o.en===fav}">${icon(o.k)}<b>${o.es}</b><span class="t">${n?hh(h0+n*HR):'Ahora'}</span><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 5.800 6.300.7-4.700 4.300 1.300 6.200-5.600-3.200L6.400 20l1.300-6.200L3 9.500l6.300-.7z"/></svg></button>`}).join('')}
+$('hours').onclick=e=>{const b=e.target.closest('.hr');if(!b)return;fav=fav===b.dataset.d?'':b.dataset.d;store.set('ss-destino',fav);
+  document.querySelectorAll('.hr').forEach(x=>x.setAttribute('aria-pressed',x.dataset.d===fav));tickDist()};
+function tickDist(){const now=Date.now(),h0=ANCHOR+Math.floor((now-ANCHOR)/HR)*HR,left=h0+HR-now,o=ORDER[slot(now)],c=`${p2(Math.floor(left/6e4))}:${p2(Math.floor(left%6e4/1000))}`;
+  if(h0!==shown){shown=h0;active=o.k;paintSky(o.k);
+    $('d-name').textContent=$('live-name').textContent=o.es;$('d-en').textContent=o.en===o.es?'':o.en;$('d-armor').textContent=o.armor;
+    $('d-pet').innerHTML=named(o.k);$('live-pet').innerHTML=pet(o.k);$('live-pet').style.display='flex';
+    $('band-dis').style.setProperty('--c',HEX[o.k]);$('live').style.setProperty('--c',HEX[o.k]);
+    rows(h0);$('d-set').innerHTML=bonus(ARM.find(a=>a.es===o.es));if(tab==='now')armList();wake();if(V&&calmNow())draw(0,true)}
+  $('d-left').textContent=c;$('live-left').textContent=`Cambia en ${c}`;$('d-bar').style.transform=`scaleX(${1-left/HR})`;favLine(now,h0)}
+
+/* ---------- Tarjetas de la semana: mascota y casilla (se agregan solas a lo que publique la tarea) ---------- */
+const PETS={raid:'soberbia',dung:'lujuria',pan:'ira',gm:'pereza',gear:'envidia',pvp:'avaricia',info:'gula'};
+$('semana')?.nextElementSibling?.insertAdjacentHTML('beforebegin','<p class="lead">Las casillas son tu lista personal: solo tú las ves, se guardan en este navegador y se limpian con cada reinicio.</p>');
+/* ---------- Conjuntos de armadura: qué dan 2 y 4 piezas (resumen propio, comparado en tres guías) ---------- */
+const ARM=[
+ ['d','Moon','Luna','Dreambane','Al vencer enemigos difíciles, suben tu granada y tu cuerpo a cuerpo.','Con ese poder activo, hacer daño o eliminar rápido te cura.'],
+ ['d','Dreaming City','Ciudad Soñada','Reverie Dawn','Si recibes mucho daño de golpe, te cubre una protección y tus habilidades recargan más rápido.','Cuando esa protección termina, te cura.'],
+ ['d','EDZ (European Dead Zone)','Zona Muerta Europea','Wildwood','Eliminar con tiros de precisión apuntando te da resistencia mientras sigas apuntando.','Encadenar precisión mejora recarga, puntería y daño, menos contra jefes.'],
+ ['d','Cosmodrome','Cosmódromo','Seventh Seraph','Eliminar con explosiones, daño Solar o armas IKELOS te da cargas que mejoran armas y granada.','Con cargas, vencer a un enemigo poderoso suelta una explosión Solar que cura a tu equipo.'],
+ ['d','Nessus','Nessus','Exodus Down','Si se rompe tu escudo, atraes los Orbes y la munición que estén cerca.','Ganar o gastar carga de armadura te cura y te hace más resistente un momento.'],
+ ['d',"Savathûn's Throne World",'Mundo Trono de Savathûn','Veritas','Los remates y los golpes potenciados sueltan un orbe elemental de tu subclase de Luz.','Rematar a un enemigo poderoso te cura y llama polillas de Vacío que pelean contigo.'],
+ ['d','Europa','Europa','Crystocrene','Tras un rato sin pelear, tu siguiente eliminación da munición y un Orbe de poder.','Mientras no peleas, acumulas Armadura de Escarcha.'],
+ ['r','Last Wish','Último Deseo','Great Hunt','Eliminar con granada reduce un rato el daño que recibes.','Eliminar con granada te acerca a más munición pesada.'],
+ ['r','Garden of Salvation','Jardín de la Salvación','Kentarch 3','Estar cerca de tu equipo mejora el manejo y la recarga de tus armas.','Eliminar con armas recarga el cuerpo a cuerpo tuyo y de quien esté cerca.'],
+ ['r','Deep Stone Crypt','Cripta de la Piedra Profunda',"Legacy's Oath",'Eliminar con un golpe potenciado desorienta a los de alrededor.','Si te rompen el escudo o lanzas tu Súper, disparas misiles que buscan enemigos.'],
+ ['r','Vault of Glass','Cámara de Cristal',"Atheon's Memory",'Tras recoger un Orbe, si se rompe tu escudo ganas Salud y dañas alrededor.','Con una mejora de subclase activa, hacer daño seguido crea Orbes.'],
+ ['r','Vow of the Disciple','Juramento del Discípulo','Resonant Fury','Si un enemigo poderoso te golpea cuerpo a cuerpo, empiezas a regenerarte.','Tus impactos acumulan cargas, y cambiar de arma las gasta para curarte.'],
+ ['r',"King's Fall",'Caída del Rey',"Oryx's Memory",'Vencer enemigos poderosos te da progreso extra de munición.','Tras vencer a uno poderoso, si se rompe tu escudo te vuelves invisible.'],
+ ['r','Root of Nightmares','Raíz de las Pesadillas',"Nezarec's Nightmare",'Eliminar enemigos con una debilidad elemental puede crear un Orbe.','Rematar a un enemigo poderoso activa Devorar.'],
+ ['r',"Crota's End",'El Fin de Crota',"Crota's Memory",'Eliminar cuerpo a cuerpo provoca una explosión.','Mientras más tiempo sigas peleando, más resistes.'],
+ ['r',"Salvation's Edge",'El Filo de la Salvación','Promised','Vencer a un enemigo poderoso te da resistencia y más daño con armas.','Con esa mejora, tus disparos a veces causan una explosión extra.'],
+ ['r','Desert Perpetual','El Desierto Perpetuo','Collective Psyche','Recoger munición acelera tu cambio de arma, y se acumula hasta que mueras.','Tus mejoras y los efectos que pones al enemigo duran más.'],
+ ['m','Shattered Throne','Trono Despedazado',"Techeun's Regalia",'Un remate te da un escudo fuerte, y tu siguiente eliminación ralentiza alrededor.','Hacer daño te vuelve más resistente, y al máximo recargas habilidades más rápido.'],
+ ['m','Pit of Heresy','Foso de la Herejía',"Apostate's Blade",'Un remate guarda energía que te cura cuando se rompe tu escudo.','Con Radiante o curación activa, tus golpes queman.'],
+ ['m','Prophecy','Profecía','CODA','Eliminar con Luz mejora tu granada, y con Oscuridad o cinética, tu cuerpo a cuerpo.','Además recargas esas habilidades, y alternar entre ambas te da resistencia.'],
+ ['m','Grasp of Avarice','Garras de la Avaricia','Yearning Echo','Recoger munición u Orbes te da cargas de resistencia y recarga.','Los Orbes dan más energía, y si se rompe tu escudo tus cargas se vuelven Orbes.'],
+ ['m','Duality','Dualidad','Deep Explorer','Recibir daño acelera la recarga del arma que traes.','Al guardar esa arma te curas según el daño que aguantaste.'],
+ ['m','Spire of the Watcher','Espira de la Vigía','TM Custom','Guardar el arma tras vencer a un enemigo poderoso te cura y desorienta cerca.','Un arma recién sacada hace más daño de precisión.'],
+ ['m','Ghosts of the Deep','Espectros de las Profundidades','Taken King','Un remate o revivir a alguien inicia un ritual que mejora tu Súper.','Los Orbes alargan el ritual, y tus habilidades llaman polillas de Arco.'],
+ ['m',"Warlord's Ruin",'Ruina de la Señora de la Guerra','Dark Age','Golpear cuerpo a cuerpo o con espada mejora manejo y recarga.','Con esa mejora, tu habilidad de clase crea una zona que cura.'],
+ ['m',"Vesper's Host",'Anfitrión Vespertino','Spacewalk','Tus armas primarias dañan más a enemigos desorientados.','Tus granadas sueltan un pulso extra que desorienta.'],
+ ['m','Sundered Doctrine','Doctrina Desgarrada','Flain','Recibir daño a veces crea una criatura de hebras que pelea por ti.','Cuando se rompe tu escudo, los golpes de esas criaturas te curan.','Las guías no coinciden en cuál de los dos bonos pide 2 piezas y cuál 4.'],
+ ['m','Equilibrium','Equilibrio','Sage Protector','Pegar con espada recarga tu granada y tu habilidad de clase.','Bloquear un momento con la espada mejora su daño y su alcance.'],
+ ['p','Trials of Osiris','Pruebas de Osiris','Cruel Electrum','Si cae un compañero, tus armas primarias mejoran.','Eliminar con primarias te oculta del radar un rato.'],
+ ['p','Trials of Osiris','Pruebas de Osiris','New Demotic','Deslizarte hace más estables tus armas primarias.','Si cae o revives a un compañero, apuntas más rápido.'],
+ ['p','Trials of Osiris','Pruebas de Osiris','Twofold Crown','Recoger munición te cura.','Eliminar con primarias mejora tu radar.'],
+ ['p','Iron Banner','Estandarte de Hierro','Iron Battalion','Mejora tus armas primarias, y más si tienes alta la estadística de Armas.','Eliminar durante tu Súper te devuelve parte de ella.'],
+ ['p','Iron Banner','Estandarte de Hierro','Iron Panoply','Con poca vida, tus armas son más estables y eliminar te cura.','Si se rompe tu escudo ganas resistencia y más munición.']
+].map(([g,en,es,set,b2,b4,x])=>({g,en,es,set,b2,b4,x}));
+const bonus=a=>`<div class="bon"><b>${a.set}</b><p><span>2 piezas</span>${a.b2}</p><p><span>4 piezas</span>${a.b4}</p>${a.x?`<p class="x">${a.x}</p>`:''}</div>`;
+const armFor=t=>ARM.filter(a=>a.g!=='d'&&t.toLowerCase().includes(a.en.toLowerCase()));
+
+const week=$('week-label').textContent.trim(), cards=[...(document.querySelector('#semana ~ .grid')?.querySelectorAll('.card')||[])];
+let done={};try{const s=JSON.parse(store.get('ss-hecho')||'{}');if(s.week===week)done=s.done||{}}catch(e){}
+cards.forEach(c=>{const k=c.dataset.k;c.insertAdjacentHTML('beforeend',`<div class="pet">${named(PETS[k]||'gula')}</div>`);
+  const f=document.createElement('div');f.className='foot';
+  if(c.querySelector('.es')){const d=document.createElement('details');d.innerHTML='<summary>Ver detalles</summary>';c.querySelectorAll(':scope>p').forEach(p=>d.append(p));const A=armFor([...c.querySelectorAll('.en')].map(e=>e.textContent).join(' | '));if(A.length)d.insertAdjacentHTML('beforeend','<h4>Armadura que cae aquí</h4>'+A.map(a=>`<p class="of">${a.es}</p>`+bonus(a)).filter((h,i,l)=>1).join(''));f.append(d)}
+  const b=document.createElement('button');b.type='button';b.className='tick';
+  const paint=()=>{b.setAttribute('aria-pressed',!!done[k]);b.textContent=done[k]?'Listo esta semana':'Ya lo jugué'};
+  b.onclick=()=>{done[k]=!done[k];store.set('ss-hecho',JSON.stringify({week,done}));paint();if(!done[k])return;jump(c.querySelector('.pet svg'));if(cards.every(x=>done[x.dataset.k])){parade('¡Semana completa!');ceremony()}};paint();f.prepend(b);c.append(f)});
+/* Buscador de conjuntos */
+const featured=()=>{const t=[...document.querySelectorAll('#semana ~ .grid .en')].map(e=>e.textContent).join(' | '),o=ORDER[slot(Date.now())];return ARM.filter(a=>a.g==='d'?a.es===o.es:t.toLowerCase().includes(a.en.toLowerCase()))};
+let tab='now';
+function armList(){const F=featured(),o=ORDER[slot(Date.now())].es,L=tab==='now'?F:ARM.filter(a=>a.g===tab);
+  $('arms').innerHTML=L.map(a=>`<details class="fold"${tab==='now'&&a.g==='d'?' open':''}><summary><span><b>${a.es}</b><small>${a.set}${tab!=='now'&&F.includes(a)?', '+(a.es===o?'distorsionado ahora':'destacado esta semana'):''}</small></span></summary>${bonus(a)}</details>`).join('')||'<p>Todavía no hay datos de esta semana.</p>';
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tab))}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;armList()}};
+/* Las tarjetas del estado del juego y el glosario se vuelven renglones que se abren */
+{const g=document.querySelector('#estado ~ .grid');if(g){g.className='stack';g.querySelectorAll('.card').forEach((c,i)=>{const d=document.createElement('details');d.className='fold';d.open=i===0;const u=document.createElement('summary');u.textContent=c.querySelector('h3').textContent;c.querySelector('h3').remove();d.append(u,...c.childNodes);c.replaceWith(d)})}
+const gl=document.querySelector('dl.gl');if(gl){const w=document.createElement('div');w.className='stack';gl.querySelectorAll('div').forEach(x=>{const d=document.createElement('details');d.className='fold';const u=document.createElement('summary');u.textContent=x.querySelector('dt').textContent;const p=document.createElement('p');p.textContent=x.querySelector('dd').textContent;d.append(u,p);w.append(d)});gl.replaceWith(w)}}
+document.querySelectorAll('.band').forEach(b=>b.querySelector('h2')?.insertAdjacentHTML('afterbegin',icon(b.dataset.ic)));
+/* Marca en el menú la sección que se está leyendo */
+{const links=[...document.querySelectorAll('nav a')],nav=document.querySelector('nav');let cur=null;
+const mark=()=>{let k=null;for(const a of links){const t=document.querySelector(a.hash);if(t&&t.getBoundingClientRect().top<innerHeight*.45)k=a}if(k===cur)return;cur=k;links.forEach(a=>a.setAttribute('aria-current',a===k));if(k)nav.scrollTo({left:k.offsetLeft-nav.clientWidth/2+k.offsetWidth/2,behavior:calmNow()?'auto':'smooth'})};
+addEventListener('scroll',mark,{passive:true});mark()}
+
+/* ---------- Copiar resumen ---------- */
+function summary(){const L=['*Reinicio semanal, The Seven Sins*',`Semana del ${week}`,''];
+  cards.forEach(c=>{const n=[...c.querySelectorAll('.es')].map(e=>e.textContent.trim()).join(' y ');L.push(`*${c.querySelector('h3').textContent.trim()}:* ${n||'por confirmar'}`)});
+  L.push('','Distorsiones por hora y detalles:','https://claude.ai/artifact/RoCVXjWs2WChharXCwUKwH');return L.join('\n')}
+$('copy').onclick=async()=>{const b=$('copy'),t=summary();let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch(_){}a.remove()}
+  b.textContent=ok?'Copiado, ya puedes pegarlo':'No se pudo copiar';setTimeout(()=>b.textContent='Copiar resumen para el clan',2600)};
+
+tickReset();tickDist();frame();veil();setInterval(tickReset,1000);setInterval(tickDist,1000);requestAnimationFrame(loop);
+}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body></html>
