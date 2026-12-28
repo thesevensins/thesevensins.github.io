@@ -11,6 +11,11 @@ Lo más nuevo va arriba. Cada entrada lleva fecha, quién (Cowork o Code), qué 
 
 ## Registro
 
+### 28 dic 2026, Cowork (entrada animada e ícono)
+- Entrada animada en la página y en la app: se encienden siete llamas y despierta Vharok. Dura unos 3 segundos, sale una vez por sesión y se salta con un toque. No aparece con "Pausar animación" ni con movimiento reducido.
+- Ícono con la cara centrada y nombre nuevo (`icono-v3-*`). Chrome solo actualiza el ícono de una app instalada si cambia el nombre del archivo.
+- El botón "Copiar resumen" ahora manda el enlace de la app.
+
 ### 28 dic 2026, Code (tarea conectada)
 - La tarea de los martes ahora corre en la sesión de Code que ya tiene este repositorio. La tarea anterior, sin repositorio, quedó desactivada.
 - Prueba completa: leyó la página, guardó la copia exacta, `sincronizar.py` respondió "Sin cambios" y hay permiso de subir a `main`.
